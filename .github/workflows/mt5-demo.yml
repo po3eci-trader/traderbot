@@ -1,0 +1,34 @@
+name: mt5-demo-sync
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+concurrency: { group: mt5-demo, cancel-in-progress: false }
+jobs:
+  mt5:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MT5 terminal (portable)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://download.mql5.com/cdn/web/metaquotes.ltd/mt5/mt5setup.exe" -OutFile mt5setup.exe
+          Start-Process .\mt5setup.exe -ArgumentList "/auto" -Wait
+      - name: Compile EA and run one sync cycle on demo account
+        shell: pwsh
+        env:
+          MT5_LOGIN: ${{ secrets.MT5_LOGIN }}
+          MT5_PASSWORD: ${{ secrets.MT5_PASSWORD }}
+          MT5_SERVER: ${{ secrets.MT5_SERVER }}
+        run: |
+          if (-not $env:MT5_LOGIN) { Write-Host "MT5 secrets not set, inactive"; exit 0 }
+          $mt5 = "$env:ProgramFiles\MetaTrader 5"
+          Copy-Item TraderBotSync.mq5 "$mt5\MQL5\Experts\"
+          & "$mt5\metaeditor64.exe" /compile:"$mt5\MQL5\Experts\TraderBotSync.mq5" /log
+          $cfg = "[Common]`nLogin=$env:MT5_LOGIN`nPassword=$env:MT5_PASSWORD`nServer=$env:MT5_SERVER`n[Experts]`nAllowLiveTrading=1`nAllowDllImport=0`n[StartUp]`nExpert=TraderBotSync`nSymbol=EURUSD`nPeriod=H1`n"
+          Set-Content sync.ini $cfg
+          $p = Start-Process "$mt5\terminal64.exe" -ArgumentList "/portable","/config:sync.ini" -PassThru
+          Start-Sleep -Seconds 120
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+          Get-ChildItem "$mt5\Logs" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | ForEach-Object { Get-Content $_.FullName -Tail 40 }
