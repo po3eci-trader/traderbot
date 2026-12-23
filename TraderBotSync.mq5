@@ -4,6 +4,7 @@
 input string SignalsURL = "https://raw.githubusercontent.com/po3eci-trader/traderbot/main/signals.json";
 input double RiskUSD = 15.0;
 input long   Magic = 20261223;
+input int    TestPositions = 0; // 1 = open small demo test positions once
 
 string JsonStr(string s, string key) {
    int p = StringFind(s, "\"" + key + "\"");
@@ -19,7 +20,27 @@ double JsonNum(string s, string key) {
    int c = StringFind(s, ":", p) + 1;
    return StringToDouble(StringSubstr(s, c, 32));
 }
+
+void OpenTest(string sym, string tag) {
+   if(!SymbolSelect(sym, true)) { Print("test symbol unavailable ", sym); return; }
+   for(int j = PositionsTotal() - 1; j >= 0; j--) {
+      PositionGetTicket(j);
+      if(PositionGetInteger(POSITION_MAGIC) == Magic && PositionGetString(POSITION_COMMENT) == tag) return;
+   }
+   double ask = SymbolInfoDouble(sym, SYMBOL_ASK);
+   if(ask <= 0) return;
+   MqlTradeRequest req; MqlTradeResult tres; ZeroMemory(req); ZeroMemory(tres);
+   req.action = TRADE_ACTION_DEAL; req.symbol = sym;
+   req.volume = SymbolInfoDouble(sym, SYMBOL_VOLUME_MIN);
+   req.type = ORDER_TYPE_BUY; req.price = ask;
+   req.tp = ask * 1.005; req.sl = ask * 0.995;
+   req.magic = Magic; req.comment = tag; req.deviation = 50;
+   req.type_filling = ORDER_FILLING_IOC;
+   if(!OrderSend(req, tres)) Print("test order failed ", sym, " ", GetLastError(), " ", tres.retcode);
+   else Print("test opened ", sym, " ", tag);
+}
 int OnInit() {
+   if(TestPositions == 1) { OpenTest("EURUSD", "test_eurusd"); OpenTest("XAUUSD", "test_xauusd"); OpenTest("GBPUSD", "test_gbpusd"); }
    char data[]; char result[]; string headers;
    int res = WebRequest("GET", SignalsURL, "", 5000, data, result, headers);
    if(res != 200) { Print("signals fetch failed: ", res, " err ", GetLastError()); ExpertRemove(); return INIT_SUCCEEDED; }
