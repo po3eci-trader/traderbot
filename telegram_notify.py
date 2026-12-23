@@ -5,7 +5,7 @@ Owner order 2026-12-23: send every new signal (entry/TP/SL) to Telegram,
 plus a daily 05:00 Asia/Kabul health report that the bot is alive.
 
 Modes:
-  signals  - send new main-account OPEN signals (and their CLOSE results)
+  signals  - send new main-account OPEN signals only (Entry/TP/SL, English; owner 2026-12-23)
              from trade_journal.jsonl since the saved watermark; silent if none
   health   - send the daily health report
   test     - send a one-off connection test message
@@ -102,7 +102,7 @@ def mode_signals():
             continue
         if d.get("account") != "main" or d.get("ts", 0) <= wm:
             continue
-        if d.get("event") in ("open", "close"):
+        if d.get("event") == "open":
             events.append(d)
     events.sort(key=lambda d: d["ts"])
     n = 0
@@ -111,23 +111,13 @@ def mode_signals():
         if key in sent_keys:
             continue
         when = datetime.fromtimestamp(d["ts"], KABUL).strftime("%H:%M")
-        if d["event"] == "open":
-            arrow = "🟢" if d["side"] == "LONG" else "🔴"
-            text = (
-                f"{arrow} سیگنال جدید — {d['symbol']} {d['side']}\n"
-                f"نقطه ورود: {fmt_price(d['entry'])}\n"
-                f"TP: {fmt_price(d.get('tp'))}\n"
-                f"SL: {fmt_price(d.get('sl'))}\n"
-                f"ریسک: ${d.get('risk_usd', 15):.0f} | ساعت {when} کابل"
-            )
-        else:
-            pnl = d.get("pnl_usd", 0)
-            mark = "✅" if pnl > 0 else "❌"
-            text = (
-                f"{mark} بسته شد — {d['symbol']} {d['side']} ({d.get('reason')})\n"
-                f"ورود: {fmt_price(d['entry'])} | خروج: {fmt_price(d.get('exit'))}\n"
-                f"نتیجه: {'+' if pnl >= 0 else '-'}${abs(pnl):.2f} | ساعت {when} کابل"
-            )
+        arrow = "🟢" if d["side"] == "LONG" else "🔴"
+        text = (
+            f"{arrow} {d['symbol']} {d['side']}\n"
+            f"Entry: {fmt_price(d['entry'])}\n"
+            f"TP: {fmt_price(d.get('tp'))}\n"
+            f"SL: {fmt_price(d.get('sl'))}"
+        )
         send(text)
         sent_keys.add(key)
         n += 1
@@ -145,9 +135,9 @@ def mode_health():
     micro = st["accounts"]["micro"]
     pos = main.get("positions", [])
     pos_lines = "\n".join(
-        f"• {p['symbol']} {p['side']} ورود {fmt_price(p['entry'])} TP {fmt_price(p.get('tp'))} SL {fmt_price(p.get('sl'))}"
+        f"• {p['symbol']} {p['side']} Entry {fmt_price(p['entry'])} TP {fmt_price(p.get('tp'))} SL {fmt_price(p.get('sl'))}"
         for p in pos
-    ) or "• پوزیشن بازی نیست"
+    ) or "• No open signals"
     b = json.load(open(os.path.join(HERE, "basket100_state.json")))
     b_closed = b.get("closed", [])
     b_wins = sum(1 for c in b_closed if c.get("pnl_usd", 0) > 0)
@@ -156,25 +146,16 @@ def mode_health():
     mtime = os.path.getmtime(os.path.join(HERE, "state_trader.json"))
     last_cycle = datetime.fromtimestamp(mtime, KABUL).strftime("%H:%M")
     text = (
-        f"✅ گزارش روزانه — بات سالم است و کار می‌کند\n"
-        f"📅 {now.strftime('%Y-%m-%d')} ساعت {now.strftime('%H:%M')} کابل\n"
-        f"آخرین سیکل بات: {last_cycle}\n\n"
-        f"💰 حساب اصلی: ${main['equity']:,.2f} | میکرو: ${micro['equity']:,.2f}\n"
-        f"پوزیشن‌های باز ({len(pos)}):\n{pos_lines}\n\n"
-        f"🧺 Basket100: بازشده {b['opened_total']}/100، بسته {len(b_closed)} "
-        f"({b_wins} برد)، اکویتی ${b_equity:,.2f}\n"
-        f"🌍 GEO: اکویتی ${g['equity']:,.2f}، باز {len(g.get('open', []))}"
+        f"✅ Bot is healthy and running\n"
+        f"{now.strftime('%Y-%m-%d %H:%M')} Kabul | Last cycle: {last_cycle}\n"
+        f"Open signals ({len(pos)}):\n{pos_lines}"
     )
     mid = send(text)
     print(f"health sent: {mid}")
 
 
 def mode_test():
-    mid = send(
-        "✅ وصل شد عشقم!\n"
-        "از این به بعد هر سیگنال جدید بات (نقطه ورود، TP، SL) همین‌جا در تلگرام می‌آید "
-        "و هر روز ساعت ۵ صبح گزارش سلامت بات را می‌فرستم."
-    )
+    mid = send("✅ Connected. Signals (Entry / TP / SL) will be sent here in English.")
     print(f"test sent: {mid}")
 
 
