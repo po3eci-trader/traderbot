@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      test_positions:
+        description: "Open small demo test positions"
+        type: boolean
+        default: false
 concurrency: { group: mt5-demo, cancel-in-progress: false }
 jobs:
   mt5:
@@ -10,25 +15,37 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Install MT5 terminal (portable)
+      - name: Install MT5 terminal
         shell: pwsh
         run: |
           Invoke-WebRequest "https://download.mql5.com/cdn/web/metaquotes.ltd/mt5/mt5setup.exe" -OutFile mt5setup.exe
           Start-Process .\mt5setup.exe -ArgumentList "/auto" -Wait
+          Get-ChildItem "C:\Program Files" -Directory | Select-Object -ExpandProperty FullName
       - name: Compile EA and run one sync cycle on demo account
         shell: pwsh
         env:
           MT5_LOGIN: ${{ secrets.MT5_LOGIN }}
           MT5_PASSWORD: ${{ secrets.MT5_PASSWORD }}
           MT5_SERVER: ${{ secrets.MT5_SERVER }}
+          TEST_POSITIONS: ${{ inputs.test_positions }}
         run: |
           if (-not $env:MT5_LOGIN) { Write-Host "MT5 secrets not set, inactive"; exit 0 }
-          $mt5 = "$env:ProgramFiles\MetaTrader 5"
+          $term = Get-ChildItem "C:\Program Files" -Recurse -Filter terminal64.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $term) { Write-Host "terminal64.exe not found"; exit 1 }
+          $mt5 = $term.DirectoryName
+          Write-Host "MT5 dir: $mt5"
+          New-Item -ItemType Directory -Force "$mt5\MQL5\Experts" | Out-Null
+          New-Item -ItemType Directory -Force "$mt5\MQL5\Presets" | Out-Null
           Copy-Item TraderBotSync.mq5 "$mt5\MQL5\Experts\"
-          & "$mt5\metaeditor64.exe" /compile:"$mt5\MQL5\Experts\TraderBotSync.mq5" /log
-          $cfg = "[Common]`nLogin=$env:MT5_LOGIN`nPassword=$env:MT5_PASSWORD`nServer=$env:MT5_SERVER`n[Experts]`nAllowLiveTrading=1`nAllowDllImport=0`n[StartUp]`nExpert=TraderBotSync`nSymbol=EURUSD`nPeriod=H1`n"
-          Set-Content sync.ini $cfg
-          $p = Start-Process "$mt5\terminal64.exe" -ArgumentList "/portable","/config:sync.ini" -PassThru
-          Start-Sleep -Seconds 120
+          $editor = Join-Path $mt5 "metaeditor64.exe"
+          if (Test-Path $editor) { & $editor /compile:"$mt5\MQL5\Experts\TraderBotSync.mq5" /log; Start-Sleep -Seconds 10 }
+          Get-ChildItem "$mt5\MQL5\Experts" | Select-Object Name,Length
+          $test = if ($env:TEST_POSITIONS -eq "true") { 1 } else { 0 }
+          Set-Content "$mt5\MQL5\Presets\TraderBotSync.set" "TestPositions=$test"
+          $cfg = "[Common]`nLogin=$env:MT5_LOGIN`nPassword=$env:MT5_PASSWORD`nServer=$env:MT5_SERVER`n[Experts]`nAllowLiveTrading=1`nAllowDllImport=0`nAllowWebRequest=1`n[StartUp]`nExpert=TraderBotSync`nExpertParameters=TraderBotSync.set`nSymbol=EURUSD`nPeriod=H1`n"
+          Set-Content "$mt5\sync.ini" $cfg
+          $p = Start-Process $term.FullName -ArgumentList "/portable","/config:sync.ini" -WorkingDirectory $mt5 -PassThru
+          Start-Sleep -Seconds 150
           if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
-          Get-ChildItem "$mt5\Logs" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | ForEach-Object { Get-Content $_.FullName -Tail 40 }
+          Get-ChildItem "$mt5\Logs" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | ForEach-Object { Get-Content $_.FullName -Tail 60 }
+          Get-ChildItem "$mt5\MQL5\Logs" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | ForEach-Object { Get-Content $_.FullName -Tail 60 }
