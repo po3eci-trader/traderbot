@@ -31,15 +31,18 @@ jobs:
         run: |
           if (-not $env:MT5_LOGIN) { Write-Host "MT5 secrets not set, inactive"; exit 0 }
           $term = Get-ChildItem "C:\Program Files" -Recurse -Filter terminal64.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $term) { Write-Host "terminal64.exe not found"; exit 1 }
           $mt5 = $term.DirectoryName
           Write-Host "MT5 dir: $mt5"
           New-Item -ItemType Directory -Force "$mt5\MQL5\Experts" | Out-Null
           New-Item -ItemType Directory -Force "$mt5\MQL5\Presets" | Out-Null
           Copy-Item TraderBotSync.mq5 "$mt5\MQL5\Experts\"
           $editor = Join-Path $mt5 "metaeditor64.exe"
-          if (Test-Path $editor) { & $editor /compile:"$mt5\MQL5\Experts\TraderBotSync.mq5" /log; Start-Sleep -Seconds 10 }
+          $cp = Start-Process $editor -ArgumentList "/compile:`"$mt5\MQL5\Experts\TraderBotSync.mq5`"","/log:`"$mt5\compile.log`"" -PassThru -Wait
+          Write-Host "metaeditor exit: $($cp.ExitCode)"
+          if (Test-Path "$mt5\compile.log") { Get-Content "$mt5\compile.log" -Tail 30 }
           Get-ChildItem "$mt5\MQL5\Experts" | Select-Object Name,Length
+          if (-not (Test-Path "$mt5\MQL5\Experts\TraderBotSync.ex5")) { Write-Host "EA COMPILE FAILED - no ex5"; exit 1 }
+          Write-Host "EA compiled OK"
           $test = if ($env:TEST_POSITIONS -eq "true") { 1 } else { 0 }
           Set-Content "$mt5\MQL5\Presets\TraderBotSync.set" "TestPositions=$test"
           $cfg = "[Common]`nLogin=$env:MT5_LOGIN`nPassword=$env:MT5_PASSWORD`nServer=$env:MT5_SERVER`n[Experts]`nAllowLiveTrading=1`nAllowDllImport=0`nAllowWebRequest=1`n[StartUp]`nExpert=TraderBotSync`nExpertParameters=TraderBotSync.set`nSymbol=EURUSD`nPeriod=H1`n"
@@ -47,5 +50,8 @@ jobs:
           $p = Start-Process $term.FullName -ArgumentList "/portable","/config:sync.ini" -WorkingDirectory $mt5 -PassThru
           Start-Sleep -Seconds 150
           if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
-          Get-ChildItem "$mt5\Logs" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | ForEach-Object { Get-Content $_.FullName -Tail 60 }
-          Get-ChildItem "$mt5\MQL5\Logs" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | ForEach-Object { Get-Content $_.FullName -Tail 60 }
+          Start-Sleep -Seconds 5
+          foreach ($d in @("$mt5\Logs","$mt5\MQL5\Logs","$env:APPDATA\MetaQuotes\Terminal")) {
+            Write-Host "=== $d ==="
+            Get-ChildItem $d -Recurse -Filter *.log -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 3 | ForEach-Object { Write-Host "--- $($_.FullName)"; Get-Content $_.FullName -Tail 80 }
+          }
