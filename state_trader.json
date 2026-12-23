@@ -1,7 +1,7 @@
 {
   "accounts": {
     "main": {
-      "equity": 1244.3083407473525,
+      "equity": 1247.3083087116297,
       "start": 1000.0,
       "positions": [
         {
@@ -17,20 +17,6 @@
           "tag": "crsiltc8",
           "trail_dist": null,
           "best": 43.28
-        },
-        {
-          "symbol": "XRP",
-          "side": "LONG",
-          "entry": 0.7624,
-          "sl": 0.7280063823163178,
-          "tp": 0.7692787235367364,
-          "notional": 332.5,
-          "margin": 66.5,
-          "opened_at": 1797993805,
-          "max_hold_sec": 432000,
-          "tag": "rsirevxrp15s6",
-          "trail_dist": null,
-          "best": 0.7624
         }
       ],
       "log": [
@@ -670,10 +656,17 @@
           "events": [
             "TP +3.00"
           ]
+        },
+        {
+          "t": 1798010971,
+          "symbol": "XRP",
+          "events": [
+            "TP +3.00"
+          ]
         }
       ],
-      "trades": 91,
-      "wins": 72,
+      "trades": 92,
+      "wins": 73,
       "day": "2026-12-23",
       "day_start_equity": 1241.3083779093952
     },
