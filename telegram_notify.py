@@ -43,8 +43,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def send(text):
     # Hosted mode (GitHub Actions): token/chat from env secrets, no Muse needed.
     # Local mode: token from Secure Vault surrogate.
-    env_tok = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chat_id = int(os.environ.get("TELEGRAM_CHAT_ID", CHAT_ID))
+    env_tok = os.environ.get("TELEGRAM_BOT_TOKEN") or None
+    chat_id = int(os.environ.get("TELEGRAM_CHAT_ID") or CHAT_ID)
     if env_tok:
         url = f"https://api.telegram.org/bot{env_tok}/sendMessage"
     else:
