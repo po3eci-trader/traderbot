@@ -33,6 +33,6 @@ jobs:
         run: |
           git config user.name "traderbot"
           git config user.email "traderbot@users.noreply.github.com"
-          git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json
+          git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json signals.json
           git diff --cached --quiet || git commit -m "state: cycle $(date -u +%FT%TZ)"
           git push
