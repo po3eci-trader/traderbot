@@ -3,7 +3,7 @@
  "equity_start": 10000.0,
  "risk_usd": 100.0,
  "target": 100,
- "opened_total": 15,
+ "opened_total": 16,
  "seen": [
   "bb85avax|1796832000",
   "bb85avax|1797364800",
@@ -104,6 +104,7 @@
   "rsirevbtc4154|1797912000",
   "rsirevbtc4154|j1797145743",
   "rsirevbtc4154|j1797624601",
+  "rsirevbtc4154|j1798042804",
   "rsireveth4104t25|1797091200",
   "rsireveth4104t25|1797472800",
   "rsireveth4104t25|1797494400",
@@ -126,7 +127,24 @@
   "rsirevxrp15s6|j1797702521",
   "rsirevxrp15s6|j1797993805"
  ],
- "open": [],
+ "open": [
+  {
+   "key": "rsirevbtc4154|j1798042804",
+   "tag": "rsirevbtc4154",
+   "symbol": "BTC",
+   "side": "LONG",
+   "entry": 46778.0,
+   "sl": 44650.2939604464,
+   "tp": 47203.54120791072,
+   "sl_dist": 2127.7060395536027,
+   "max_hold_sec": 432000,
+   "sig_ts": 1798042804,
+   "src": "journal:open",
+   "opened_ts": 1798042829,
+   "risk_usd": 100.0,
+   "n": 16
+  }
+ ],
  "closed": [
   {
    "key": "rsirevbtc4154|1797912000",
