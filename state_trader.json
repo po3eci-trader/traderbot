@@ -1,0 +1,884 @@
+{
+  "accounts": {
+    "main": {
+      "equity": 1244.3083407473525,
+      "start": 1000.0,
+      "positions": [
+        {
+          "symbol": "LTC",
+          "side": "LONG",
+          "entry": 43.28,
+          "sl": 40.68896154337673,
+          "tp": 43.798207691324656,
+          "notional": 250.56,
+          "margin": 50.11,
+          "opened_at": 1797811119,
+          "max_hold_sec": 432000,
+          "tag": "crsiltc8",
+          "trail_dist": null,
+          "best": 43.28
+        },
+        {
+          "symbol": "XRP",
+          "side": "LONG",
+          "entry": 0.7624,
+          "sl": 0.7280063823163178,
+          "tp": 0.7692787235367364,
+          "notional": 332.5,
+          "margin": 66.5,
+          "opened_at": 1797993805,
+          "max_hold_sec": 432000,
+          "tag": "rsirevxrp15s6",
+          "trail_dist": null,
+          "best": 0.7624
+        }
+      ],
+      "log": [
+        {
+          "t": 1796352516,
+          "symbol": "XAU",
+          "events": [
+            "TP +5.00"
+          ]
+        },
+        {
+          "t": 1796393336,
+          "symbol": "XAU",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796395717,
+          "symbol": "XAU",
+          "events": [
+            "SL -10.05"
+          ]
+        },
+        {
+          "t": 1796395717,
+          "symbol": "XRP",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796398014,
+          "symbol": "ETC",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796398114,
+          "symbol": "DOT",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796405319,
+          "symbol": "ATOM",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796405811,
+          "symbol": "SUI",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796405811,
+          "symbol": "SHIB",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796405811,
+          "symbol": "FIL",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796406543,
+          "symbol": "BCH",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796410753,
+          "symbol": "BTC",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796410753,
+          "symbol": "LTC",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796410753,
+          "symbol": "LINK",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796410753,
+          "symbol": "TIA",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796410753,
+          "symbol": "SEI",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796410753,
+          "symbol": "WLD",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796412537,
+          "symbol": "XAU",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796414927,
+          "symbol": "DOGE",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796416119,
+          "symbol": "XRP",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796416119,
+          "symbol": "ADA",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796416119,
+          "symbol": "AVAX",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796416119,
+          "symbol": "OP",
+          "events": [
+            "SL -4.00"
+          ]
+        },
+        {
+          "t": 1796416119,
+          "symbol": "OP",
+          "events": [
+            "SL -4.00"
+          ]
+        },
+        {
+          "t": 1796416119,
+          "symbol": "PEPE",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796416119,
+          "symbol": "APT",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796419716,
+          "symbol": "ETH",
+          "events": [
+            "TP +4.00"
+          ]
+        },
+        {
+          "t": 1796419716,
+          "symbol": "INJ",
+          "events": [
+            "SL -4.00"
+          ]
+        },
+        {
+          "t": 1796419716,
+          "symbol": "INJ",
+          "events": [
+            "SL -4.00"
+          ]
+        },
+        {
+          "t": 1796423317,
+          "symbol": "ETC",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "BTC",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "ETH",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "DOGE",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "LTC",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "ADA",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "LINK",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "AVAX",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "DOT",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "NEAR",
+          "events": [
+            "SL -4.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "NEAR",
+          "events": [
+            "SL -4.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "SUI",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "ARB",
+          "events": [
+            "SL -4.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "ARB",
+          "events": [
+            "SL -4.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "TIA",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "SEI",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "WLD",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "PEPE",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "SHIB",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "BCH",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "ATOM",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "FIL",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796424517,
+          "symbol": "APT",
+          "events": [
+            "TP +10.00"
+          ]
+        },
+        {
+          "t": 1796500124,
+          "symbol": "XAU",
+          "events": [
+            "TIME +0.34"
+          ]
+        },
+        {
+          "t": 1796644112,
+          "symbol": "ETH",
+          "events": [
+            "TRAIL -5.82"
+          ]
+        },
+        {
+          "t": 1796646513,
+          "symbol": "AVAX",
+          "events": [
+            "TP +1.57"
+          ]
+        },
+        {
+          "t": 1796694514,
+          "symbol": "XAU",
+          "events": [
+            "TIME +0.48"
+          ]
+        },
+        {
+          "t": 1796694514,
+          "symbol": "XAG",
+          "events": [
+            "TP +1.25"
+          ]
+        },
+        {
+          "t": 1796729329,
+          "symbol": "ETH",
+          "events": [
+            "TRAIL -6.45"
+          ]
+        },
+        {
+          "t": 1796753317,
+          "symbol": "DOGE",
+          "events": [
+            "TRAIL -5.98"
+          ]
+        },
+        {
+          "t": 1796756915,
+          "symbol": "ETH",
+          "events": [
+            "TRAIL -4.69"
+          ]
+        },
+        {
+          "t": 1796784512,
+          "symbol": "AVAX",
+          "events": [
+            "TP +1.57"
+          ]
+        },
+        {
+          "t": 1796800111,
+          "symbol": "AVAX",
+          "events": [
+            "TRAIL -8.06"
+          ]
+        },
+        {
+          "t": 1796800111,
+          "symbol": "DOGE",
+          "events": [
+            "TRAIL -8.28"
+          ]
+        },
+        {
+          "t": 1796810912,
+          "symbol": "XAU",
+          "events": [
+            "SL -6.19"
+          ]
+        },
+        {
+          "t": 1796820516,
+          "symbol": "BTC",
+          "events": [
+            "TRAIL -7.88"
+          ]
+        },
+        {
+          "t": 1796843332,
+          "symbol": "AVAX",
+          "events": [
+            "TP +1.51"
+          ]
+        },
+        {
+          "t": 1796844529,
+          "symbol": "LTC",
+          "events": [
+            "TP +1.21"
+          ]
+        },
+        {
+          "t": 1796867317,
+          "symbol": "BTC",
+          "events": [
+            "TP +1.51"
+          ]
+        },
+        {
+          "t": 1797059336,
+          "symbol": "XRP",
+          "events": [
+            "TIME -2.35"
+          ]
+        },
+        {
+          "t": 1797073751,
+          "symbol": "SOL",
+          "events": [
+            "TIME +5.60"
+          ]
+        },
+        {
+          "t": 1797118128,
+          "symbol": "BTC",
+          "events": [
+            "TP +1.52"
+          ]
+        },
+        {
+          "t": 1797156545,
+          "symbol": "BTC",
+          "events": [
+            "TP +1.22"
+          ]
+        },
+        {
+          "t": 1797244133,
+          "symbol": "ETH",
+          "events": [
+            "TP +1.22"
+          ]
+        },
+        {
+          "t": 1797348560,
+          "symbol": "XRP",
+          "events": [
+            "TP +1.22"
+          ]
+        },
+        {
+          "t": 1797377455,
+          "symbol": "AVAX",
+          "events": [
+            "TP +1.53"
+          ]
+        },
+        {
+          "t": 1797377455,
+          "symbol": "LINK",
+          "events": [
+            "TP +1.22"
+          ]
+        },
+        {
+          "t": 1797379905,
+          "symbol": "XAU",
+          "events": [
+            "TP +1.22"
+          ]
+        },
+        {
+          "t": 1797432550,
+          "symbol": "AVAX",
+          "events": [
+            "TP +1.53"
+          ]
+        },
+        {
+          "t": 1797436161,
+          "symbol": "ADA",
+          "events": [
+            "TP +1.22"
+          ]
+        },
+        {
+          "t": 1797520136,
+          "symbol": "ETH",
+          "events": [
+            "SL -6.14"
+          ]
+        },
+        {
+          "t": 1797551319,
+          "symbol": "SOL",
+          "events": [
+            "TP +1.54"
+          ]
+        },
+        {
+          "t": 1797588526,
+          "symbol": "BTC",
+          "events": [
+            "TP +1.54"
+          ]
+        },
+        {
+          "t": 1797708522,
+          "symbol": "XRP",
+          "events": [
+            "TP +1.23"
+          ]
+        },
+        {
+          "t": 1797716924,
+          "symbol": "AVAX",
+          "events": [
+            "TP +1.53"
+          ]
+        },
+        {
+          "t": 1797772123,
+          "symbol": "LTC",
+          "events": [
+            "TP +1.23"
+          ]
+        },
+        {
+          "t": 1797772123,
+          "symbol": "AVAX",
+          "events": [
+            "TP +1.23"
+          ]
+        },
+        {
+          "t": 1797848032,
+          "symbol": "BTC",
+          "events": [
+            "TP +1.23"
+          ]
+        },
+        {
+          "t": 1797917308,
+          "symbol": "BTC",
+          "events": [
+            "TP +3.75"
+          ]
+        },
+        {
+          "t": 1797974904,
+          "symbol": "SOL",
+          "events": [
+            "TP +3.75"
+          ]
+        },
+        {
+          "t": 1797975838,
+          "symbol": "LINK",
+          "events": [
+            "TP +2.25"
+          ]
+        },
+        {
+          "t": 1797986301,
+          "symbol": "AVAX",
+          "events": [
+            "TP +3.00"
+          ]
+        }
+      ],
+      "trades": 91,
+      "wins": 72,
+      "day": "2026-12-23",
+      "day_start_equity": 1241.3083779093952
+    },
+    "micro": {
+      "equity": 4.116160531810233,
+      "start": 5.0,
+      "positions": [],
+      "log": [
+        {
+          "t": 1796352516,
+          "symbol": "XAU",
+          "events": [
+            "TP +0.13"
+          ]
+        },
+        {
+          "t": 1796395717,
+          "symbol": "XAU",
+          "events": [
+            "SL -0.26"
+          ]
+        },
+        {
+          "t": 1796489314,
+          "symbol": "XAU",
+          "events": [
+            "TIME +0.08"
+          ]
+        },
+        {
+          "t": 1796645313,
+          "symbol": "ETH",
+          "events": [
+            "TRAIL +0.03"
+          ]
+        },
+        {
+          "t": 1796694514,
+          "symbol": "XAU",
+          "events": [
+            "TIME +0.01"
+          ]
+        },
+        {
+          "t": 1796729329,
+          "symbol": "ETH",
+          "events": [
+            "TRAIL -0.13"
+          ]
+        },
+        {
+          "t": 1796753317,
+          "symbol": "DOGE",
+          "events": [
+            "TRAIL -0.12"
+          ]
+        },
+        {
+          "t": 1796756915,
+          "symbol": "ETH",
+          "events": [
+            "TRAIL -0.09"
+          ]
+        },
+        {
+          "t": 1796800111,
+          "symbol": "AVAX",
+          "events": [
+            "TRAIL -0.15"
+          ]
+        },
+        {
+          "t": 1796800111,
+          "symbol": "DOGE",
+          "events": [
+            "TRAIL -0.16"
+          ]
+        },
+        {
+          "t": 1796806112,
+          "symbol": "ETH",
+          "events": [
+            "TRAIL -0.16"
+          ]
+        },
+        {
+          "t": 1796850522,
+          "symbol": "XAU",
+          "events": [
+            "SL -0.12"
+          ]
+        },
+        {
+          "t": 1797348560,
+          "symbol": "XRP",
+          "events": [
+            "TP +0.02"
+          ]
+        },
+        {
+          "t": 1797708522,
+          "symbol": "XRP",
+          "events": [
+            "TP +0.02"
+          ]
+        }
+      ],
+      "trades": 14,
+      "wins": 6,
+      "day": "2026-12-23",
+      "day_start_equity": 4.116160531810233
+    }
+  },
+  "donch_sig_ts": 1798001100,
+  "vb1au_sig_ts": 1797998400,
+  "eth30trail_sig_ts": 1797976800,
+  "macdhistsol_sig_ts": 1797822000,
+  "vb1xrp_sig_ts": 1797976800,
+  "bbavax_sig_ts": 1797703200,
+  "bbxag_sig_ts": 1797357600,
+  "bb30sol_sig_ts": 1797703200,
+  "doge30trail_sig_ts": 1797973200,
+  "bbsol_sig_ts": 1797519600,
+  "avax30trail_sig_ts": 1797976800,
+  "rsirevbtc_sig_ts": 1797912000,
+  "rsirevbtc4154_sig_ts": 1797912000,
+  "rsirevlink520_sig_ts": 1797886800,
+  "rsirevlink415_sig_ts": 1797876000,
+  "rsirevltc410_sig_ts": 1797850800,
+  "rsirevavax_sig_ts": 1797980400,
+  "bb85bnb_sig_ts": 1797613200,
+  "bb85ada_sig_ts": 1797588000,
+  "bb30xag_sig_ts": 1797953400,
+  "bbbtc_sig_ts": 1797508800,
+  "rsirevbqbtc4_sig_ts": 1797912000,
+  "rsirevbqbtc5_sig_ts": 1797912000,
+  "rsirevbtc4104_sig_ts": 1797912000,
+  "rsirevbtc4105_sig_ts": 1797912000,
+  "au30trail_sig_ts": 1798000200,
+  "btc30trail_sig_ts": 1797883200,
+  "sol30trail_sig_ts": 1797883200,
+  "rsirevau520_sig_ts": 1797814800,
+  "icc1h_sig_ts": 1796994000,
+  "rsireveth_sig_ts": 1797703200,
+  "rsirevbqeth4_sig_ts": 1797494400,
+  "rsireveth4104_sig_ts": 1797494400,
+  "rsireveth4104t25_sig_ts": 1797494400,
+  "rsireveth4105_sig_ts": 1797494400,
+  "icc_sig_ts": 1797278400,
+  "rsirevxrp15s6_sig_ts": 1797993000,
+  "rsirevxrp15s5t25_sig_ts": 1797993000,
+  "rsirevxrp15s5_sig_ts": 1797993000,
+  "rsirevxrp15s4_sig_ts": 1797993000,
+  "crsieth8_sig_ts": 1797552000,
+  "crsieth5_sig_ts": 1797339600,
+  "crsieth5t20_sig_ts": 1797339600,
+  "crsieth5t25_sig_ts": 1797339600,
+  "crsieth5t30_sig_ts": 1797339600,
+  "crsieth6_sig_ts": 1797339600,
+  "crsieth7_sig_ts": 1797472800,
+  "crsieth5s6t20_sig_ts": 1797339600,
+  "crsieth5s6t22_sig_ts": 1797339600,
+  "crsieth5s6t24_sig_ts": 1797339600,
+  "crsieth5s55t24_sig_ts": 1797339600,
+  "crsieth5s55t26_sig_ts": 1797339600,
+  "crsieth5s5t26_sig_ts": 1797339600,
+  "crsieth5s45t26_sig_ts": 1797339600,
+  "crsieth5s45t28_sig_ts": 1797339600,
+  "crsieth5s4t34_sig_ts": 1797339600,
+  "rsirevada410_sig_ts": 1797343200,
+  "bb_sig_ts": 1797357600,
+  "bb90au_sig_ts": 1797357600,
+  "rsirevlink310_sig_ts": 1797876000,
+  "rsirevlink5154_sig_ts": 1797364800,
+  "rsirevlink5155_sig_ts": 1797364800,
+  "crsisol6_sig_ts": 1797807600,
+  "crsisol5_sig_ts": 1797505200,
+  "crsisol5t20_sig_ts": 1797505200,
+  "crsisol4_sig_ts": 1797505200,
+  "crsisol4t30_sig_ts": 1797505200,
+  "crsisol3_sig_ts": 1797505200,
+  "crsisol3s5t20_sig_ts": 1797505200,
+  "crsisol3s5t15_sig_ts": 1797505200,
+  "crsisol3s5t25_sig_ts": 1797505200,
+  "crsisol3s5t35_sig_ts": 1797505200,
+  "crsisol3s5t40_sig_ts": 1797505200,
+  "crsisol3s5t45_sig_ts": 1797505200,
+  "crsisol3s5t50_sig_ts": 1797505200,
+  "crsisol3s5t55_sig_ts": 1797505200,
+  "crsisol3s5t60_sig_ts": 1797505200,
+  "crsisol3s5t30_sig_ts": 1797505200,
+  "crsisol35s6t20_sig_ts": 1797505200,
+  "crsisol4s6t20_sig_ts": 1797505200,
+  "crsisol4s6t22_sig_ts": 1797505200,
+  "bb15m_sig_ts": 1797950700,
+  "bbeth_sig_ts": 1797778800,
+  "crsiltc8_sig_ts": 1797807600,
+  "rsirevavax4104_sig_ts": 1797980400,
+  "rsirevavax4104t25_sig_ts": 1797980400,
+  "rsirevavax4105_sig_ts": 1797980400,
+  "crsilink6_sig_ts": 1797807600,
+  "kelteth20_sig_ts": 1797822000,
+  "kelteth185_sig_ts": 1797843600,
+  "kelteth1825_sig_ts": 1797843600,
+  "keltavax20_sig_ts": 1797980400,
+  "crsiavax5_sig_ts": 1797980400,
+  "crsiavax5t20_sig_ts": 1797980400
+}
