@@ -1,0 +1,38 @@
+name: traderbot
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+concurrency:
+  group: traderbot-cycle
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Trading cycle + Telegram signals
+        if: github.event.schedule != '30 0 * * *'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 runner.py
+      - name: Daily health report (05:00 Kabul)
+        if: github.event.schedule == '30 0 * * *'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 runner.py health
+      - name: Commit state back (persistence)
+        run: |
+          git config user.name "traderbot"
+          git config user.email "traderbot@users.noreply.github.com"
+          git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json
+          git diff --cached --quiet || git commit -m "state: cycle $(date -u +%FT%TZ)"
+          git push
