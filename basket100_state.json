@@ -127,24 +127,7 @@
   "rsirevxrp15s6|j1797702521",
   "rsirevxrp15s6|j1797993805"
  ],
- "open": [
-  {
-   "key": "rsirevbtc4154|j1798042804",
-   "tag": "rsirevbtc4154",
-   "symbol": "BTC",
-   "side": "LONG",
-   "entry": 46778.0,
-   "sl": 44650.2939604464,
-   "tp": 47203.54120791072,
-   "sl_dist": 2127.7060395536027,
-   "max_hold_sec": 432000,
-   "sig_ts": 1798042804,
-   "src": "journal:open",
-   "opened_ts": 1798042829,
-   "risk_usd": 100.0,
-   "n": 16
-  }
- ],
+ "open": [],
  "closed": [
   {
    "key": "rsirevbtc4154|1797912000",
@@ -460,6 +443,27 @@
    "reason": "TP",
    "r": 0.184,
    "pnl_usd": 18.4
+  },
+  {
+   "key": "rsirevbtc4154|j1798042804",
+   "tag": "rsirevbtc4154",
+   "symbol": "BTC",
+   "side": "LONG",
+   "entry": 46778.0,
+   "sl": 44650.2939604464,
+   "tp": 47203.54120791072,
+   "sl_dist": 2127.7060395536027,
+   "max_hold_sec": 432000,
+   "sig_ts": 1798042804,
+   "src": "journal:open",
+   "opened_ts": 1798042829,
+   "risk_usd": 100.0,
+   "n": 16,
+   "exit": 47203.54120791072,
+   "exit_ts": 1798058631,
+   "reason": "TP",
+   "r": 0.1868,
+   "pnl_usd": 18.68
   }
  ],
  "done": false,

@@ -1,7 +1,7 @@
 {
   "accounts": {
     "main": {
-      "equity": 1247.3083087116297,
+      "equity": 1250.3083296519178,
       "start": 1000.0,
       "positions": [
         {
@@ -17,20 +17,6 @@
           "tag": "crsiltc8",
           "trail_dist": null,
           "best": 43.28
-        },
-        {
-          "symbol": "BTC",
-          "side": "LONG",
-          "entry": 46778.0,
-          "sl": 44650.2939604464,
-          "tp": 47203.54120791072,
-          "notional": 329.78,
-          "margin": 65.96,
-          "opened_at": 1798042804,
-          "max_hold_sec": 432000,
-          "tag": "rsirevbtc4154",
-          "trail_dist": null,
-          "best": 46778.0
         }
       ],
       "log": [
@@ -677,10 +663,17 @@
           "events": [
             "TP +3.00"
           ]
+        },
+        {
+          "t": 1798058613,
+          "symbol": "BTC",
+          "events": [
+            "TP +3.00"
+          ]
         }
       ],
-      "trades": 92,
-      "wins": 73,
+      "trades": 93,
+      "wins": 74,
       "day": "2026-12-23",
       "day_start_equity": 1241.3083779093952
     },
@@ -794,7 +787,7 @@
       "day_start_equity": 4.116160531810233
     }
   },
-  "donch_sig_ts": 1798047000,
+  "donch_sig_ts": 1798056900,
   "vb1au_sig_ts": 1798030800,
   "eth30trail_sig_ts": 1797976800,
   "macdhistsol_sig_ts": 1797822000,
