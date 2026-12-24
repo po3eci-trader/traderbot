@@ -817,7 +817,7 @@
   "sol30trail_sig_ts": 1797883200,
   "rsirevau520_sig_ts": 1797814800,
   "icc1h_sig_ts": 1798138800,
-  "rsireveth_sig_ts": 1798038000,
+  "rsireveth_sig_ts": 1798142400,
   "rsirevbqeth4_sig_ts": 1797494400,
   "rsireveth4104_sig_ts": 1797494400,
   "rsireveth4104t25_sig_ts": 1797494400,
@@ -882,7 +882,7 @@
   "crsiavax5_sig_ts": 1797980400,
   "crsiavax5t20_sig_ts": 1797980400,
   "news_cache": {
-    "ts": 1798142438,
+    "ts": 1798147259,
     "scores": {
       "BTC": 4,
       "ETH": 1
