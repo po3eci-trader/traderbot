@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def run(script, *args):
     r = subprocess.run([sys.executable, os.path.join(HERE, script), *args], cwd=HERE,
-                       capture_output=True, text=True, timeout=900)
+                       capture_output=True, text=True, timeout=240)
     out = r.stdout + (("\nSTDERR: " + r.stderr[-500:]) if r.returncode else "")
     print(out)
     return out
