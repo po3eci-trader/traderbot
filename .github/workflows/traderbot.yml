@@ -33,7 +33,7 @@ jobs:
             git push || true
             if [ "$i" -lt 11 ]; then sleep 300; fi
           done
-    - name: Daily health report (05:00 Kabul)
+      - name: Daily health report (05:00 Kabul)
         if: github.event.schedule == '30 0 * * *'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
