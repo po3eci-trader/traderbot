@@ -787,11 +787,11 @@
       "day_start_equity": 4.116160531810233
     }
   },
-  "donch_sig_ts": 1798085700,
-  "vb1au_sig_ts": 1798077600,
-  "eth30trail_sig_ts": 1797976800,
+  "donch_sig_ts": 1798089300,
+  "vb1au_sig_ts": 1798084800,
+  "eth30trail_sig_ts": 1798088400,
   "macdhistsol_sig_ts": 1797822000,
-  "vb1xrp_sig_ts": 1798081200,
+  "vb1xrp_sig_ts": 1798084800,
   "bbavax_sig_ts": 1797703200,
   "bbxag_sig_ts": 1798048800,
   "bb30sol_sig_ts": 1798039800,
