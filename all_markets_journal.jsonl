@@ -20,3 +20,6 @@
 {"event": "close", "ts": 1798127702, "symbol": "USDCAD", "side": "LONG", "entry": 1.4320399761199951, "exit": 1.4332073892865862, "reason": "TP", "pnl": 20.0}
 {"event": "open", "ts": 1798133624, "symbol": "XRP", "side": "SHORT", "entry": 0.8093, "sl": 0.8254571428571429, "tp": 0.7608285714285714, "news": 0}
 {"event": "close", "ts": 1798136665, "symbol": "ETH", "side": "SHORT", "entry": 1567.13, "exit": 1556.4265714285716, "reason": "TP", "pnl": 20.0}
+{"event": "close", "ts": 1798140462, "symbol": "INJ", "side": "SHORT", "entry": 5.237, "exit": 5.188885714285714, "reason": "TP", "pnl": 20.0}
+{"event": "close", "ts": 1798140462, "symbol": "BNB", "side": "SHORT", "entry": 462.58, "exit": 460.29542857142854, "reason": "TP", "pnl": 20.0}
+{"event": "close", "ts": 1798140462, "symbol": "OP", "side": "SHORT", "entry": 0.06605, "exit": 0.06553514285714285, "reason": "TP", "pnl": 20.0}

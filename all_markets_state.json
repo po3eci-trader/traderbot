@@ -1,16 +1,6 @@
 {
- "equity": 9920.000179294515,
+ "equity": 9980.000176024138,
  "positions": [
-  {
-   "symbol": "INJ",
-   "side": "SHORT",
-   "entry": 5.237,
-   "sl": 5.477571428571428,
-   "tp": 5.188885714285714,
-   "notional": 2176.9,
-   "opened_at": 1798101345,
-   "news": 0
-  },
   {
    "symbol": "AVAX",
    "side": "SHORT",
@@ -19,26 +9,6 @@
    "tp": 5.890714285714286,
    "notional": 3097.24,
    "opened_at": 1798103270,
-   "news": 0
-  },
-  {
-   "symbol": "BNB",
-   "side": "SHORT",
-   "entry": 462.58,
-   "sl": 474.0028571428571,
-   "tp": 460.29542857142854,
-   "notional": 4049.6,
-   "opened_at": 1798103270,
-   "news": 0
-  },
-  {
-   "symbol": "OP",
-   "side": "SHORT",
-   "entry": 0.06605,
-   "sl": 0.06862428571428572,
-   "tp": 0.06553514285714285,
-   "notional": 2565.76,
-   "opened_at": 1798112876,
    "news": 0
   },
   {
@@ -73,8 +43,8 @@
   }
  ],
  "opened": 15,
- "closed": 8,
- "wins": 6,
+ "closed": 11,
+ "wins": 9,
  "seen": {
   "XRP": 1798128000,
   "UNI": 1798095600,
@@ -92,7 +62,7 @@
   "USDCAD": 1798120800
  },
  "news_cache": {
-  "ts": 1798135653,
+  "ts": 1798140462,
   "scores": {
    "BTC": 4,
    "ETH": 1
