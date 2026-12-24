@@ -1,5 +1,5 @@
 {
- "equity": 9900.000156439268,
+ "equity": 9920.000179294515,
  "positions": [
   {
    "symbol": "INJ",
@@ -10,16 +10,6 @@
    "notional": 2176.9,
    "opened_at": 1798101345,
    "news": 0
-  },
-  {
-   "symbol": "ETH",
-   "side": "SHORT",
-   "entry": 1567.13,
-   "sl": 1620.647142857143,
-   "tp": 1556.4265714285716,
-   "notional": 2928.28,
-   "opened_at": 1798103270,
-   "news": 1
   },
   {
    "symbol": "AVAX",
@@ -83,8 +73,8 @@
   }
  ],
  "opened": 15,
- "closed": 7,
- "wins": 5,
+ "closed": 8,
+ "wins": 6,
  "seen": {
   "XRP": 1798128000,
   "UNI": 1798095600,
