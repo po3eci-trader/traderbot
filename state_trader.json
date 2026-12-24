@@ -791,7 +791,7 @@
   "vb1au_sig_ts": 1798088400,
   "eth30trail_sig_ts": 1798099200,
   "macdhistsol_sig_ts": 1797822000,
-  "vb1xrp_sig_ts": 1798088400,
+  "vb1xrp_sig_ts": 1798099200,
   "bbavax_sig_ts": 1797703200,
   "bbxag_sig_ts": 1798048800,
   "bb30sol_sig_ts": 1798039800,
@@ -882,7 +882,7 @@
   "crsiavax5_sig_ts": 1797980400,
   "crsiavax5t20_sig_ts": 1797980400,
   "news_cache": {
-    "ts": 1798101317,
+    "ts": 1798103242,
     "scores": {
       "BTC": 2,
       "ETH": 1

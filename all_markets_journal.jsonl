@@ -1,3 +1,9 @@
 {"event": "open", "ts": 1798101345, "symbol": "UNI", "side": "SHORT", "entry": 4.533, "sl": 4.735571428571429, "tp": 4.492485714285714, "news": 0}
 {"event": "open", "ts": 1798101345, "symbol": "ARB", "side": "SHORT", "entry": 0.11227, "sl": 0.11817, "tp": 0.11109, "news": 0}
 {"event": "open", "ts": 1798101345, "symbol": "INJ", "side": "SHORT", "entry": 5.237, "sl": 5.477571428571428, "tp": 5.188885714285714, "news": 0}
+{"event": "open", "ts": 1798103270, "symbol": "BTC", "side": "SHORT", "entry": 48082.2, "sl": 49414.71428571428, "tp": 47815.69714285714, "news": 2}
+{"event": "open", "ts": 1798103270, "symbol": "ETH", "side": "SHORT", "entry": 1567.13, "sl": 1620.647142857143, "tp": 1556.4265714285716, "news": 1}
+{"event": "open", "ts": 1798103270, "symbol": "ADA", "side": "SHORT", "entry": 0.1309, "sl": 0.13538571428571428, "tp": 0.13000285714285714, "news": 0}
+{"event": "open", "ts": 1798103270, "symbol": "AVAX", "side": "SHORT", "entry": 5.929, "sl": 6.1204285714285716, "tp": 5.890714285714286, "news": 0}
+{"event": "open", "ts": 1798103270, "symbol": "BNB", "side": "SHORT", "entry": 462.58, "sl": 474.0028571428571, "tp": 460.29542857142854, "news": 0}
+{"event": "open", "ts": 1798103270, "symbol": "DOT", "side": "SHORT", "entry": 0.5682, "sl": 0.5897714285714286, "tp": 0.5638857142857143, "news": 0}
