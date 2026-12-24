@@ -25,7 +25,7 @@ jobs:
           TELEGRAM_BOT_TOKEN2: ${{ secrets.TELEGRAM_BOT_TOKEN2 }}
         run: |
           for i in $(seq 1 11); do
-            python3 runner.py || true
+            python3 -u runner.py || true
             git config user.name "traderbot"
             git config user.email "traderbot@users.noreply.github.com"
             git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json all_markets_state.json all_markets_journal.jsonl signals.json pump_short_state.json pump_short_journal.jsonl || true
