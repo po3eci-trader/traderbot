@@ -10,3 +10,4 @@
 {"event": "close", "ts": 1798112876, "symbol": "UNI", "side": "SHORT", "entry": 4.533, "exit": 4.492485714285714, "reason": "TP", "pnl": 20.0}
 {"event": "open", "ts": 1798112876, "symbol": "OP", "side": "SHORT", "entry": 0.06605, "sl": 0.06862428571428572, "tp": 0.06553514285714285, "news": 0}
 {"event": "close", "ts": 1798119773, "symbol": "ARB", "side": "SHORT", "entry": 0.11227, "exit": 0.11109, "reason": "TP", "pnl": 20.0}
+{"event": "open", "ts": 1798120789, "symbol": "EURJPY", "side": "SHORT", "entry": 173.3070068359375, "sl": 173.89014543805803, "tp": 173.1903791155134, "news": 0}
