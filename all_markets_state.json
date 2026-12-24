@@ -1,16 +1,6 @@
 {
- "equity": 9980.000176024138,
+ "equity": 10000.000183734424,
  "positions": [
-  {
-   "symbol": "AVAX",
-   "side": "SHORT",
-   "entry": 5.929,
-   "sl": 6.1204285714285716,
-   "tp": 5.890714285714286,
-   "notional": 3097.24,
-   "opened_at": 1798103270,
-   "news": 0
-  },
   {
    "symbol": "EURJPY",
    "side": "SHORT",
@@ -43,8 +33,8 @@
   }
  ],
  "opened": 15,
- "closed": 11,
- "wins": 9,
+ "closed": 12,
+ "wins": 10,
  "seen": {
   "XRP": 1798128000,
   "UNI": 1798095600,

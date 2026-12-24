@@ -23,3 +23,4 @@
 {"event": "close", "ts": 1798140462, "symbol": "INJ", "side": "SHORT", "entry": 5.237, "exit": 5.188885714285714, "reason": "TP", "pnl": 20.0}
 {"event": "close", "ts": 1798140462, "symbol": "BNB", "side": "SHORT", "entry": 462.58, "exit": 460.29542857142854, "reason": "TP", "pnl": 20.0}
 {"event": "close", "ts": 1798140462, "symbol": "OP", "side": "SHORT", "entry": 0.06605, "exit": 0.06553514285714285, "reason": "TP", "pnl": 20.0}
+{"event": "close", "ts": 1798141461, "symbol": "AVAX", "side": "SHORT", "entry": 5.929, "exit": 5.890714285714286, "reason": "TP", "pnl": 20.0}
