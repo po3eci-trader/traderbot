@@ -64,6 +64,16 @@ def send(text):
         out = json.loads(e.read().decode("utf-8", "replace"))
     if not out.get("ok"):
         raise RuntimeError(f"telegram send failed: {out}")
+    tok2 = os.environ.get("TELEGRAM_BOT_TOKEN2") or None
+    if tok2:  # second bot: 97% strategy + news signals (owner 2026-12-24)
+        try:
+            req2 = urllib.request.Request(
+                f"https://api.telegram.org/bot{tok2}/sendMessage",
+                data=json.dumps({"chat_id": chat_id, "text": text}).encode("utf-8"),
+                headers={"Content-Type": "application/json"})
+            opener.open(req2, timeout=30).read()
+        except Exception:
+            pass
     return out["result"]["message_id"]
 
 

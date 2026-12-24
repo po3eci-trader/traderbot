@@ -35,7 +35,7 @@ def main():
     lock = open(os.path.join(HERE, ".runner.lock"), "w")
     try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: print("skip: cycle already running"); return
-    for script in ["bot_trader.py", "basket100.py", "geo_strategy.py"]:
+    for script in ["bot_trader.py", "basket100.py", "geo_strategy.py", "all_markets.py"]:
         try: run(script)
         except Exception as e: print(f"{script} ERROR {e}")
     try: run("telegram_notify.py", "signals")

@@ -1,0 +1,28 @@
+{
+ "equity": 10000.0,
+ "positions": [
+  {
+   "symbol": "XRP",
+   "side": "SHORT",
+   "entry": 0.7854,
+   "sl": 0.8076571428571429,
+   "tp": 0.7809485714285714,
+   "notional": 3528.75,
+   "opened_at": 1798095505,
+   "news": 0
+  }
+ ],
+ "opened": 1,
+ "closed": 0,
+ "wins": 0,
+ "seen": {
+  "XRP": 1798088400
+ },
+ "news_cache": {
+  "ts": 1798095505,
+  "scores": {
+   "BTC": 2,
+   "ETH": 1
+  }
+ }
+}
