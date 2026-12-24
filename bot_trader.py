@@ -1059,10 +1059,52 @@ def plan_crsi(rows, price, lo=8.0, sl_mult=5.0, tp_mult=0.15,
             "max_hold_sec": 120 * 3600, "tag": tag}, \
         f"ConnorsRSI thr{lo:g}/{hi:g} signal {sig} [{tag}]", rows[i][0]
 
+# --- NEWS LAYER (owner order 2026-12-24: signals = analysis + news) ---
+_NEWS_ALIASES = {"BTC":["bitcoin","btc"],"ETH":["ethereum","eth "],"SOL":["solana","sol "],
+ "XRP":["xrp","ripple"],"ADA":["cardano","ada "],"DOGE":["dogecoin","doge"],"LINK":["chainlink","link "],
+ "LTC":["litecoin","ltc"],"AVAX":["avalanche","avax"],"BNB":["bnb","binance coin"],
+ "XAU":["gold","xau"],"XAG":["silver","xag"]}
+_NEWS_POS = ["etf inflow","inflows","approval","approved","partnership","launch","surge","rally",
+ "record high","adoption","upgrade","bullish","accumulat","buying","breakout","all-time high"]
+_NEWS_NEG = ["hack","exploit","lawsuit","charges","ban ","outflow","crash","plunge","liquidation",
+ "fraud","investigation","rejection","rejected","bearish","unlock","sell-off","selloff","delay"]
+def news_sentiment(state, now_ts):
+    """Headline sentiment per symbol from public RSS. Cached 30 min in state.
+    Returns {sym: score}. Fail-safe: any error -> {} (bot trades on analysis alone)."""
+    cache = state.get("news_cache") or {}
+    if cache.get("ts") and now_ts - cache["ts"] < 1800:
+        return cache.get("scores", {})
+    scores = {}
+    try:
+        import re as _re
+        titles = []
+        for url in ("https://www.coindesk.com/arc/outboundfeeds/rss/",
+                    "https://cointelegraph.com/rss",
+                    "https://decrypt.co/feed"):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
+                raw = urllib.request.urlopen(req, timeout=6).read().decode("utf-8","ignore")
+                titles += [t.lower() for t in _re.findall(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", raw, _re.S)]
+            except Exception:
+                continue
+        for sym, aliases in _NEWS_ALIASES.items():
+            sc = 0
+            for t in titles:
+                if any(a in t for a in aliases):
+                    sc += sum(1 for w in _NEWS_POS if w in t)
+                    sc -= sum(1 for w in _NEWS_NEG if w in t)
+            if sc: scores[sym] = sc
+        state["news_cache"] = {"ts": now_ts, "scores": scores, "n": len(titles)}
+    except Exception:
+        return {}
+    return scores
+
+
 def main():
     now = datetime.now(timezone.utc); now_ts = int(time.time())
     today = now.strftime("%Y-%m-%d")
     state = load_state()
+    NEWS = news_sentiment(state, now_ts)
     report = [f"=== TraderBot v21  {now.strftime('%Y-%m-%d %H:%M UTC')} ==="]
     plans = {}; prices = {}
     for sym in ("BTC", "ETH"):
@@ -2741,6 +2783,10 @@ def main():
                     continue  # paused profiles (e.g. the old RSI book) never open
                 if plan.get("tag") not in ENABLED_TAGS:
                     continue  # v23: leg gated off — B2 stack only (ENABLED_TAGS)
+                _ns = NEWS.get(sym, 0)
+                if (plan["side"] == "LONG" and _ns <= -3) or (plan["side"] == "SHORT" and _ns >= 3):
+                    _log_blocked(name, sym, plan, price, f"news_gate_{_ns}")
+                    report.append(f"    NEWS GATE skip {sym} {plan['side']} (news score {_ns})"); continue
                 sl_pct = plan["sl_dist"] / price * 100.0
                 gate_max = 20.0 if plan.get("tag") in ("swing15y", "btcswing") else 8.0
                 if sl_pct < 0.1 or sl_pct > gate_max:
