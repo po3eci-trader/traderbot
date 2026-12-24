@@ -1,7 +1,7 @@
 {
  "created_ts": 1797894075,
  "equity_start": 10000.0,
- "equity": 9814.53,
+ "equity": 9710.95,
  "risk_usd": 100.0,
  "legs": [
   "geo_xau_donch20",
@@ -70,25 +70,6 @@
    "sig_ts": 1797948000,
    "max_hold_sec": 432000,
    "peak": 0.8628100156784058,
-   "trail_r": null,
-   "be_r": null,
-   "be_armed": false,
-   "risk_usd": 100.0
-  },
-  {
-   "tag": "geo_cad_donch20ldn",
-   "kind": "forex",
-   "symbol": "USDCAD",
-   "side": "LONG",
-   "entry": 1.4372899532318115,
-   "sl": 1.4332771527439068,
-   "tp": 1.4423059538416925,
-   "sl_dist": 0.004012800487904733,
-   "tp_r": 1.25,
-   "opened_ts": 1798014518,
-   "sig_ts": 1798009200,
-   "max_hold_sec": 432000,
-   "peak": 1.4372899532318115,
    "trail_r": null,
    "be_r": null,
    "be_armed": false,
@@ -229,6 +210,30 @@
    "reason": "TP",
    "r": 1.1879,
    "pnl_usd": 118.79
+  },
+  {
+   "tag": "geo_cad_donch20ldn",
+   "kind": "forex",
+   "symbol": "USDCAD",
+   "side": "LONG",
+   "entry": 1.4372899532318115,
+   "sl": 1.4332771527439068,
+   "tp": 1.4423059538416925,
+   "sl_dist": 0.004012800487904733,
+   "tp_r": 1.25,
+   "opened_ts": 1798014518,
+   "sig_ts": 1798009200,
+   "max_hold_sec": 432000,
+   "peak": 1.4372899532318115,
+   "trail_r": null,
+   "be_r": null,
+   "be_armed": false,
+   "risk_usd": 100.0,
+   "closed_ts": 1798123167,
+   "exit": 1.4332771527439068,
+   "reason": "SL",
+   "r": -1.0358,
+   "pnl_usd": -103.58
   }
  ]
 }
