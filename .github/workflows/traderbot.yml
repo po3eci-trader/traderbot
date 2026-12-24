@@ -12,7 +12,7 @@ permissions:
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,8 +23,17 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_BOT_TOKEN2: ${{ secrets.TELEGRAM_BOT_TOKEN2 }}
-        run: python3 runner.py
-      - name: Daily health report (05:00 Kabul)
+        run: |
+          for i in $(seq 1 11); do
+            python3 runner.py || true
+            git config user.name "traderbot"
+            git config user.email "traderbot@users.noreply.github.com"
+            git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json all_markets_state.json all_markets_journal.jsonl signals.json || true
+            git diff --cached --quiet || git commit -m "state: cycle $(date -u +%FT%TZ)" || true
+            git push || true
+            if [ "$i" -lt 11 ]; then sleep 300; fi
+          done
+- name: Daily health report (05:00 Kabul)
         if: github.event.schedule == '30 0 * * *'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
