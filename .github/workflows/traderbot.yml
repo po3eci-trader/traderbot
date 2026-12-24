@@ -15,6 +15,9 @@ jobs:
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Trading cycle + Telegram signals
@@ -30,7 +33,11 @@ jobs:
             git config user.email "traderbot@users.noreply.github.com"
             git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json all_markets_state.json all_markets_journal.jsonl signals.json pump_short_state.json pump_short_journal.jsonl || true
             git diff --cached --quiet || git commit -m "state: cycle $(date -u +%FT%TZ)" || true
-            git push || true
+            for attempt in 1 2 3; do
+              if git push; then break; fi
+              git fetch origin main
+              git rebase -X theirs origin/main || { git rebase --abort; break; }
+            done
             if [ "$i" -lt 11 ]; then sleep 300; fi
           done
       - name: Daily health report (05:00 Kabul)
@@ -44,6 +51,12 @@ jobs:
         run: |
           git config user.name "traderbot"
           git config user.email "traderbot@users.noreply.github.com"
-          git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json signals.json all_markets_state.json all_markets_journal.jsonl signals.json pump_short_state.json pump_short_journal.jsonl
+          git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json all_markets_state.json all_markets_journal.jsonl signals.json pump_short_state.json pump_short_journal.jsonl
           git diff --cached --quiet || git commit -m "state: cycle $(date -u +%FT%TZ)"
-          git push
+          pushed=0
+          for attempt in 1 2 3; do
+            if git push; then pushed=1; break; fi
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; break; }
+          done
+          test "$pushed" = 1
