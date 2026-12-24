@@ -28,7 +28,7 @@ jobs:
             python3 runner.py || true
             git config user.name "traderbot"
             git config user.email "traderbot@users.noreply.github.com"
-            git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json all_markets_state.json all_markets_journal.jsonl signals.json || true
+            git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json all_markets_state.json all_markets_journal.jsonl signals.json pump_short_state.json pump_short_journal.jsonl || true
             git diff --cached --quiet || git commit -m "state: cycle $(date -u +%FT%TZ)" || true
             git push || true
             if [ "$i" -lt 11 ]; then sleep 300; fi
@@ -44,6 +44,6 @@ jobs:
         run: |
           git config user.name "traderbot"
           git config user.email "traderbot@users.noreply.github.com"
-          git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json signals.json all_markets_state.json all_markets_journal.jsonl signals.json
+          git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json signals.json all_markets_state.json all_markets_journal.jsonl signals.json pump_short_state.json pump_short_journal.jsonl
           git diff --cached --quiet || git commit -m "state: cycle $(date -u +%FT%TZ)"
           git push
