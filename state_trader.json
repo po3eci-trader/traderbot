@@ -882,9 +882,9 @@
   "crsiavax5_sig_ts": 1797980400,
   "crsiavax5t20_sig_ts": 1797980400,
   "news_cache": {
-    "ts": 1798119745,
+    "ts": 1798121779,
     "scores": {
-      "BTC": 2,
+      "BTC": 3,
       "ETH": 1
     },
     "n": 70
