@@ -1,5 +1,5 @@
 {
- "equity": 9980.000111719391,
+ "equity": 9900.000156439268,
  "positions": [
   {
    "symbol": "INJ",
@@ -10,16 +10,6 @@
    "notional": 2176.9,
    "opened_at": 1798101345,
    "news": 0
-  },
-  {
-   "symbol": "BTC",
-   "side": "SHORT",
-   "entry": 48082.2,
-   "sl": 49414.71428571428,
-   "tp": 47815.69714285714,
-   "notional": 3608.38,
-   "opened_at": 1798103270,
-   "news": 2
   },
   {
    "symbol": "ETH",
@@ -80,21 +70,11 @@
    "notional": 31537.33,
    "opened_at": 1798122827,
    "news": 0
-  },
-  {
-   "symbol": "USDCAD",
-   "side": "LONG",
-   "entry": 1.4320399761199951,
-   "sl": 1.4262029102870397,
-   "tp": 1.4332073892865862,
-   "notional": 24533.56,
-   "opened_at": 1798123169,
-   "news": 0
   }
  ],
  "opened": 14,
- "closed": 5,
- "wins": 4,
+ "closed": 7,
+ "wins": 5,
  "seen": {
   "XRP": 1798088400,
   "UNI": 1798095600,
