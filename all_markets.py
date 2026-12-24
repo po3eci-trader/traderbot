@@ -112,12 +112,12 @@ def signal(rows):
     closes = [r[4] for r in done]
     price = closes[-1]; e = ema(closes, 20); a = atr(done)
     if a <= 0: return None
-    upper, lower = e + 2.2*a, e - 2.2*a
+    upper, lower = e + 2.8*a, e - 2.8*a
     r = rsi(closes, 4)
-    sl_dist = 1.5*a; tp_dist = 3.0*sl_dist  # owner: profit >=3x loss
-    if price <= lower and r <= 15:
+    sl_dist = 2.0*a; tp_dist = 3.0*sl_dist  # owner: profit >=3x loss
+    if price <= lower and r <= 15 and closes[-1] > done[-1][1]:
         return ("LONG", sl_dist, tp_dist, done[-1][0])
-    if price >= upper and r >= 85:
+    if price >= upper and r >= 85 and closes[-1] < done[-1][1]:
         return ("SHORT", sl_dist, tp_dist, done[-1][0])
     return None
 
