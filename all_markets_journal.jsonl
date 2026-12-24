@@ -9,3 +9,4 @@
 {"event": "open", "ts": 1798103270, "symbol": "DOT", "side": "SHORT", "entry": 0.5682, "sl": 0.5897714285714286, "tp": 0.5638857142857143, "news": 0}
 {"event": "close", "ts": 1798112876, "symbol": "UNI", "side": "SHORT", "entry": 4.533, "exit": 4.492485714285714, "reason": "TP", "pnl": 20.0}
 {"event": "open", "ts": 1798112876, "symbol": "OP", "side": "SHORT", "entry": 0.06605, "sl": 0.06862428571428572, "tp": 0.06553514285714285, "news": 0}
+{"event": "close", "ts": 1798119773, "symbol": "ARB", "side": "SHORT", "entry": 0.11227, "exit": 0.11109, "reason": "TP", "pnl": 20.0}
