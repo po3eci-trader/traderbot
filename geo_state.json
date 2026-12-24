@@ -1,7 +1,7 @@
 {
  "created_ts": 1797894075,
  "equity_start": 10000.0,
- "equity": 9610.45,
+ "equity": 9579.6,
  "risk_usd": 100.0,
  "legs": [
   "geo_xau_donch20",
@@ -92,25 +92,6 @@
    "max_hold_sec": 432000,
    "peak": 3635.5,
    "trail_r": null,
-   "be_r": null,
-   "be_armed": false,
-   "risk_usd": 100.0
-  },
-  {
-   "tag": "geo_xag_donch40_trail",
-   "kind": "forex",
-   "symbol": "XAG",
-   "side": "LONG",
-   "entry": 42.8650016784668,
-   "sl": 42.71377797459463,
-   "tp": 43.87315970428128,
-   "sl_dist": 0.5040790129072392,
-   "tp_r": 2.0,
-   "opened_ts": 1798126678,
-   "sig_ts": 1798122600,
-   "max_hold_sec": 432000,
-   "peak": 42.8650016784668,
-   "trail_r": 0.3,
    "be_r": null,
    "be_armed": false,
    "risk_usd": 100.0
@@ -279,6 +260,30 @@
    "reason": "SL",
    "r": -1.005,
    "pnl_usd": -100.5
+  },
+  {
+   "tag": "geo_xag_donch40_trail",
+   "kind": "forex",
+   "symbol": "XAG",
+   "side": "LONG",
+   "entry": 42.8650016784668,
+   "sl": 42.71377797459463,
+   "tp": 43.87315970428128,
+   "sl_dist": 0.5040790129072392,
+   "tp_r": 2.0,
+   "opened_ts": 1798126678,
+   "sig_ts": 1798122600,
+   "max_hold_sec": 432000,
+   "peak": 42.8650016784668,
+   "trail_r": 0.3,
+   "be_r": null,
+   "be_armed": false,
+   "risk_usd": 100.0,
+   "closed_ts": 1798134976,
+   "exit": 42.71377797459463,
+   "reason": "SL",
+   "r": -0.3085,
+   "pnl_usd": -30.85
   }
  ]
 }
