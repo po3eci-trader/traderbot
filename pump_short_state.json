@@ -1,0 +1,15 @@
+{
+ "equity": 10000.0,
+ "positions": [],
+ "opened": 0,
+ "closed": 0,
+ "wins": 0,
+ "seen": {},
+ "news_cache": {
+  "ts": 1798107736,
+  "scores": {
+   "BTC": 2,
+   "ETH": 1
+  }
+ }
+}
