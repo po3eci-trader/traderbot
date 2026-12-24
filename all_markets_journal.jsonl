@@ -7,3 +7,5 @@
 {"event": "open", "ts": 1798103270, "symbol": "AVAX", "side": "SHORT", "entry": 5.929, "sl": 6.1204285714285716, "tp": 5.890714285714286, "news": 0}
 {"event": "open", "ts": 1798103270, "symbol": "BNB", "side": "SHORT", "entry": 462.58, "sl": 474.0028571428571, "tp": 460.29542857142854, "news": 0}
 {"event": "open", "ts": 1798103270, "symbol": "DOT", "side": "SHORT", "entry": 0.5682, "sl": 0.5897714285714286, "tp": 0.5638857142857143, "news": 0}
+{"event": "close", "ts": 1798112876, "symbol": "UNI", "side": "SHORT", "entry": 4.533, "exit": 4.492485714285714, "reason": "TP", "pnl": 20.0}
+{"event": "open", "ts": 1798112876, "symbol": "OP", "side": "SHORT", "entry": 0.06605, "sl": 0.06862428571428572, "tp": 0.06553514285714285, "news": 0}
