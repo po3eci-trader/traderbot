@@ -22,17 +22,19 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN2: ${{ secrets.TELEGRAM_BOT_TOKEN2 }}
         run: python3 runner.py
       - name: Daily health report (05:00 Kabul)
         if: github.event.schedule == '30 0 * * *'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN2: ${{ secrets.TELEGRAM_BOT_TOKEN2 }}
         run: python3 runner.py health
       - name: Commit state back (persistence)
         run: |
           git config user.name "traderbot"
           git config user.email "traderbot@users.noreply.github.com"
-          git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json signals.json
+          git add state_trader.json basket100_state.json geo_state.json trade_journal.jsonl blocked_signals.jsonl telegram_notify_state.json signals.json all_markets_state.json all_markets_journal.jsonl signals.json
           git diff --cached --quiet || git commit -m "state: cycle $(date -u +%FT%TZ)"
           git push
