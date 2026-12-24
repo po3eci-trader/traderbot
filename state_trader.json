@@ -789,7 +789,7 @@
   },
   "donch_sig_ts": 1798092000,
   "vb1au_sig_ts": 1798088400,
-  "eth30trail_sig_ts": 1798090200,
+  "eth30trail_sig_ts": 1798099200,
   "macdhistsol_sig_ts": 1797822000,
   "vb1xrp_sig_ts": 1798088400,
   "bbavax_sig_ts": 1797703200,
@@ -880,5 +880,13 @@
   "kelteth1825_sig_ts": 1797843600,
   "keltavax20_sig_ts": 1797980400,
   "crsiavax5_sig_ts": 1797980400,
-  "crsiavax5t20_sig_ts": 1797980400
+  "crsiavax5t20_sig_ts": 1797980400,
+  "news_cache": {
+    "ts": 1798101317,
+    "scores": {
+      "BTC": 2,
+      "ETH": 1
+    },
+    "n": 70
+  }
 }

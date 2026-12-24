@@ -10,16 +10,49 @@
    "notional": 3528.75,
    "opened_at": 1798095505,
    "news": 0
+  },
+  {
+   "symbol": "UNI",
+   "side": "SHORT",
+   "entry": 4.533,
+   "sl": 4.735571428571429,
+   "tp": 4.492485714285714,
+   "notional": 2237.73,
+   "opened_at": 1798101345,
+   "news": 0
+  },
+  {
+   "symbol": "ARB",
+   "side": "SHORT",
+   "entry": 0.11227,
+   "sl": 0.11817,
+   "tp": 0.11109,
+   "notional": 1902.88,
+   "opened_at": 1798101345,
+   "news": 0
+  },
+  {
+   "symbol": "INJ",
+   "side": "SHORT",
+   "entry": 5.237,
+   "sl": 5.477571428571428,
+   "tp": 5.188885714285714,
+   "notional": 2176.9,
+   "opened_at": 1798101345,
+   "news": 0
   }
  ],
- "opened": 1,
+ "opened": 4,
  "closed": 0,
  "wins": 0,
  "seen": {
-  "XRP": 1798088400
+  "XRP": 1798088400,
+  "UNI": 1798095600,
+  "ARB": 1798095600,
+  "INJ": 1798095600
  },
  "news_cache": {
-  "ts": 1798095505,
+  "ts": 1798101345,
   "scores": {
    "BTC": 2,
    "ETH": 1
