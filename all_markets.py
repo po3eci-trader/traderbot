@@ -114,7 +114,7 @@ def signal(rows):
     if a <= 0: return None
     upper, lower = e + 2.2*a, e - 2.2*a
     r = rsi(closes, 4)
-    sl_dist = 4.0*a; tp_dist = 0.2*sl_dist
+    sl_dist = 1.5*a; tp_dist = 3.0*sl_dist  # owner: profit >=3x loss
     if price <= lower and r <= 15:
         return ("LONG", sl_dist, tp_dist, done[-1][0])
     if price >= upper and r >= 85:
@@ -171,6 +171,9 @@ def main():
         if sl_pct < 0.001 or sl_pct > 0.08: continue
         risk = 100.0; notional = risk/sl_pct
         sl = price-sl_dist if side=="LONG" else price+sl_dist
+        pip = 0.01 if sym.endswith("JPY") else 0.0001
+        if sym in ("EURUSD","GBPUSD","USDJPY","AUDUSD","USDCAD","USDCHF","NZDUSD","EURGBP","EURJPY","GBPJPY"):
+            tp_dist = max(tp_dist, 10*pip)  # owner: min 10 pip target
         tp = price+tp_dist if side=="LONG" else price-tp_dist
         st["positions"].append({"symbol":sym,"side":side,"entry":price,"sl":sl,"tp":tp,
                                 "notional":round(notional,2),"opened_at":now_ts,"news":ns})

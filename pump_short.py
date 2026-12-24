@@ -112,7 +112,7 @@ def main():
         ns=news.get(sym,0)
         if ns>=3:
             print(f"NEWS GATE skip {sym} SHORT score {ns}"); continue
-        price=prices[sym]; sl=price+2*a; tp=price-1.5*(sl-price)
+        price=prices[sym]; sl=price+2*a; tp=price-3.0*(sl-price)  # owner: profit >=3x loss
         sl_pct=(sl-price)/price
         if sl_pct<0.001 or sl_pct>0.15: continue
         notional=100.0/sl_pct
