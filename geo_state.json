@@ -1,7 +1,7 @@
 {
  "created_ts": 1797894075,
  "equity_start": 10000.0,
- "equity": 9695.74,
+ "equity": 9814.53,
  "risk_usd": 100.0,
  "legs": [
   "geo_xau_donch20",
@@ -89,25 +89,6 @@
    "sig_ts": 1798009200,
    "max_hold_sec": 432000,
    "peak": 1.4372899532318115,
-   "trail_r": null,
-   "be_r": null,
-   "be_armed": false,
-   "risk_usd": 100.0
-  },
-  {
-   "tag": "geo_nzd_bb_ldn",
-   "kind": "forex",
-   "symbol": "NZDUSD",
-   "side": "LONG",
-   "entry": 0.537085771560669,
-   "sl": 0.5362206853271049,
-   "tp": 0.5381671293526241,
-   "sl_dist": 0.0008650862335641118,
-   "tp_r": 1.25,
-   "opened_ts": 1798014518,
-   "sig_ts": 1798009200,
-   "max_hold_sec": 432000,
-   "peak": 0.537085771560669,
    "trail_r": null,
    "be_r": null,
    "be_armed": false,
@@ -224,6 +205,30 @@
    "reason": "SL",
    "r": -1.0127,
    "pnl_usd": -101.27
+  },
+  {
+   "tag": "geo_nzd_bb_ldn",
+   "kind": "forex",
+   "symbol": "NZDUSD",
+   "side": "LONG",
+   "entry": 0.537085771560669,
+   "sl": 0.5362206853271049,
+   "tp": 0.5381671293526241,
+   "sl_dist": 0.0008650862335641118,
+   "tp_r": 1.25,
+   "opened_ts": 1798014518,
+   "sig_ts": 1798009200,
+   "max_hold_sec": 432000,
+   "peak": 0.537085771560669,
+   "trail_r": null,
+   "be_r": null,
+   "be_armed": false,
+   "risk_usd": 100.0,
+   "closed_ts": 1798078882,
+   "exit": 0.5381671293526241,
+   "reason": "TP",
+   "r": 1.1879,
+   "pnl_usd": 118.79
   }
  ]
 }
