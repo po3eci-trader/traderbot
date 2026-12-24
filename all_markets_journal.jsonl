@@ -15,3 +15,4 @@
 {"event": "close", "ts": 1798122827, "symbol": "DOT", "side": "SHORT", "entry": 0.5682, "exit": 0.5638857142857143, "reason": "TP", "pnl": 20.0}
 {"event": "open", "ts": 1798122827, "symbol": "EURUSD", "side": "SHORT", "entry": 1.0710078477859497, "sl": 1.0744038479668754, "tp": 1.0703286477497647, "news": 0}
 {"event": "open", "ts": 1798123169, "symbol": "USDCAD", "side": "LONG", "entry": 1.4320399761199951, "sl": 1.4262029102870397, "tp": 1.4332073892865862, "news": 0}
+{"event": "close", "ts": 1798126680, "symbol": "XRP", "side": "SHORT", "entry": 0.7854, "exit": 0.8076571428571429, "reason": "SL", "pnl": -100.0}

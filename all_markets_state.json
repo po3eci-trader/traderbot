@@ -1,16 +1,6 @@
 {
- "equity": 10079.999975301187,
+ "equity": 9980.000111719391,
  "positions": [
-  {
-   "symbol": "XRP",
-   "side": "SHORT",
-   "entry": 0.7854,
-   "sl": 0.8076571428571429,
-   "tp": 0.7809485714285714,
-   "notional": 3528.75,
-   "opened_at": 1798095505,
-   "news": 0
-  },
   {
    "symbol": "INJ",
    "side": "SHORT",
@@ -103,7 +93,7 @@
   }
  ],
  "opened": 14,
- "closed": 4,
+ "closed": 5,
  "wins": 4,
  "seen": {
   "XRP": 1798088400,
@@ -122,7 +112,7 @@
   "USDCAD": 1798120800
  },
  "news_cache": {
-  "ts": 1798121807,
+  "ts": 1798126680,
   "scores": {
    "BTC": 3,
    "ETH": 1
