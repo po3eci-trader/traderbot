@@ -1,19 +1,8 @@
 {
- "equity": 10040.00018000003,
- "positions": [
-  {
-   "symbol": "XRP",
-   "side": "SHORT",
-   "entry": 0.8093,
-   "sl": 0.8254571428571429,
-   "tp": 0.7608285714285714,
-   "notional": 5008.93,
-   "opened_at": 1798133624,
-   "news": 0
-  }
- ],
+ "equity": 9940.000183000859,
+ "positions": [],
  "opened": 15,
- "closed": 14,
+ "closed": 15,
  "wins": 12,
  "seen": {
   "XRP": 1798128000,

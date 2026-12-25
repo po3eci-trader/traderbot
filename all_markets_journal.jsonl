@@ -26,3 +26,4 @@
 {"event": "close", "ts": 1798141461, "symbol": "AVAX", "side": "SHORT", "entry": 5.929, "exit": 5.890714285714286, "reason": "TP", "pnl": 20.0}
 {"event": "close", "ts": 1798149324, "symbol": "EURJPY", "side": "SHORT", "entry": 173.3070068359375, "exit": 173.1903791155134, "reason": "TP", "pnl": 20.0}
 {"event": "close", "ts": 1798150002, "symbol": "EURUSD", "side": "SHORT", "entry": 1.0710078477859497, "exit": 1.0703286477497647, "reason": "TP", "pnl": 20.0}
+{"event": "close", "ts": 1798194688, "symbol": "XRP", "side": "SHORT", "entry": 0.8093, "exit": 0.8254571428571429, "reason": "SL", "pnl": -100.0}
