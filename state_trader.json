@@ -17,6 +17,20 @@
           "tag": "crsiltc8",
           "trail_dist": null,
           "best": 43.28
+        },
+        {
+          "symbol": "AVAX",
+          "side": "LONG",
+          "entry": 5.915,
+          "sl": 5.716044664726282,
+          "tp": 5.96473883381843,
+          "notional": 445.95,
+          "margin": 89.19,
+          "opened_at": 1798218177,
+          "max_hold_sec": 432000,
+          "tag": "bb85avax",
+          "trail_dist": null,
+          "best": 5.915
         }
       ],
       "log": [
@@ -788,11 +802,11 @@
     }
   },
   "donch_sig_ts": 1798216200,
-  "vb1au_sig_ts": 1798200000,
+  "vb1au_sig_ts": 1798214400,
   "eth30trail_sig_ts": 1798194600,
   "macdhistsol_sig_ts": 1797822000,
   "vb1xrp_sig_ts": 1798124400,
-  "bbavax_sig_ts": 1797703200,
+  "bbavax_sig_ts": 1798214400,
   "bbxag_sig_ts": 1798048800,
   "bb30sol_sig_ts": 1798212600,
   "doge30trail_sig_ts": 1798124400,
@@ -803,7 +817,7 @@
   "rsirevlink520_sig_ts": 1797886800,
   "rsirevlink415_sig_ts": 1797876000,
   "rsirevltc410_sig_ts": 1797850800,
-  "rsirevavax_sig_ts": 1797980400,
+  "rsirevavax_sig_ts": 1798214400,
   "bb85bnb_sig_ts": 1797613200,
   "bb85ada_sig_ts": 1797588000,
   "bb30xag_sig_ts": 1797953400,
@@ -846,7 +860,7 @@
   "rsirevada410_sig_ts": 1797343200,
   "bb_sig_ts": 1797357600,
   "bb90au_sig_ts": 1797357600,
-  "rsirevlink310_sig_ts": 1797876000,
+  "rsirevlink310_sig_ts": 1798214400,
   "rsirevlink5154_sig_ts": 1797364800,
   "rsirevlink5155_sig_ts": 1797364800,
   "crsisol6_sig_ts": 1797807600,

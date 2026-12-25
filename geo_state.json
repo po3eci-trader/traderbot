@@ -24,8 +24,9 @@
   "GBPUSD: no geometry passer at any tested cost",
   "GBPJPY: no geometry passer at any tested cost"
  ],
- "opened_total": 12,
+ "opened_total": 13,
  "seen": [
+  "geo_avax_bb_trail|1798214400",
   "geo_cad_donch20ldn|1798009200",
   "geo_chf_donch40|1797944400",
   "geo_chf_donch40|1797948000",
@@ -131,6 +132,25 @@
    "max_hold_sec": 432000,
    "peak": 0.8611000180244446,
    "trail_r": null,
+   "be_r": null,
+   "be_armed": false,
+   "risk_usd": 100.0
+  },
+  {
+   "tag": "geo_avax_bb_trail",
+   "kind": "crypto",
+   "symbol": "AVAX",
+   "side": "LONG",
+   "entry": 5.916,
+   "sl": 5.841391749273723,
+   "tp": 6.027912376089416,
+   "sl_dist": 0.07460825072627744,
+   "tp_r": 1.5,
+   "opened_ts": 1798218200,
+   "sig_ts": 1798214400,
+   "max_hold_sec": 432000,
+   "peak": 5.916,
+   "trail_r": 0.3,
    "be_r": null,
    "be_armed": false,
    "risk_usd": 100.0

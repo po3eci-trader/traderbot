@@ -3,7 +3,7 @@
  "equity_start": 10000.0,
  "risk_usd": 100.0,
  "target": 100,
- "opened_total": 16,
+ "opened_total": 17,
  "seen": [
   "bb85avax|1796832000",
   "bb85avax|1797364800",
@@ -13,6 +13,7 @@
   "bb85avax|j1797369049",
   "bb85avax|j1797412127",
   "bb85avax|j1797707319",
+  "bb85avax|j1798218177",
   "bb90au|1797357600",
   "bb90au|j1797361744",
   "crsiavax5t20|1797980400",
@@ -127,7 +128,24 @@
   "rsirevxrp15s6|j1797702521",
   "rsirevxrp15s6|j1797993805"
  ],
- "open": [],
+ "open": [
+  {
+   "key": "bb85avax|j1798218177",
+   "tag": "bb85avax",
+   "symbol": "AVAX",
+   "side": "LONG",
+   "entry": 5.915,
+   "sl": 5.716044664726282,
+   "tp": 5.96473883381843,
+   "sl_dist": 0.1989553352737179,
+   "max_hold_sec": 432000,
+   "sig_ts": 1798218177,
+   "src": "journal:open",
+   "opened_ts": 1798218200,
+   "risk_usd": 100.0,
+   "n": 17
+  }
+ ],
  "closed": [
   {
    "key": "rsirevbtc4154|1797912000",
