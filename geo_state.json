@@ -1,7 +1,7 @@
 {
  "created_ts": 1797894075,
  "equity_start": 10000.0,
- "equity": 9579.6,
+ "equity": 9544.84,
  "risk_usd": 100.0,
  "legs": [
   "geo_xau_donch20",
@@ -132,25 +132,6 @@
    "max_hold_sec": 432000,
    "peak": 0.8611000180244446,
    "trail_r": null,
-   "be_r": null,
-   "be_armed": false,
-   "risk_usd": 100.0
-  },
-  {
-   "tag": "geo_avax_bb_trail",
-   "kind": "crypto",
-   "symbol": "AVAX",
-   "side": "LONG",
-   "entry": 5.916,
-   "sl": 5.893617524782117,
-   "tp": 6.027912376089416,
-   "sl_dist": 0.07460825072627744,
-   "tp_r": 1.5,
-   "opened_ts": 1798218200,
-   "sig_ts": 1798214400,
-   "max_hold_sec": 432000,
-   "peak": 5.916,
-   "trail_r": 0.3,
    "be_r": null,
    "be_armed": false,
    "risk_usd": 100.0
@@ -324,6 +305,30 @@
    "reason": "SL",
    "r": -0.3085,
    "pnl_usd": -30.85
+  },
+  {
+   "tag": "geo_avax_bb_trail",
+   "kind": "crypto",
+   "symbol": "AVAX",
+   "side": "LONG",
+   "entry": 5.916,
+   "sl": 5.893617524782117,
+   "tp": 6.027912376089416,
+   "sl_dist": 0.07460825072627744,
+   "tp_r": 1.5,
+   "opened_ts": 1798218200,
+   "sig_ts": 1798214400,
+   "max_hold_sec": 432000,
+   "peak": 5.916,
+   "trail_r": 0.3,
+   "be_r": null,
+   "be_armed": false,
+   "risk_usd": 100.0,
+   "closed_ts": 1798219874,
+   "exit": 5.893617524782117,
+   "reason": "SL",
+   "r": -0.3476,
+   "pnl_usd": -34.76
   }
  ]
 }
