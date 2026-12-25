@@ -96,6 +96,8 @@ def main():
             journal({"event":"close","ts":now_ts,"symbol":p["symbol"],"side":"SHORT",
                      "entry":p["entry"],"exit":hit[1],"reason":hit[0],"pnl":round(pnl,2)})
             print(f"CLOSE {p['symbol']} SHORT {hit[0]} pnl ${pnl:.2f}")
+            if hit[0]=="TP":  # owner 2026-12-26: report TP hit + price
+                send_bot2(f"✅ {p['symbol']} SHORT TP HIT (Pump-Short)\nEntry: {p['entry']:.6g}\nTP hit at: {hit[1]:.6g}")
         else: still.append(p)
     st["positions"]=still
     open_syms={p["symbol"] for p in st["positions"]}

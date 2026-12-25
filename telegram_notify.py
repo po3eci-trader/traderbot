@@ -114,20 +114,28 @@ def mode_signals():
             continue
         if d.get("event") == "open":
             events.append(d)
+        elif d.get("event") == "close" and d.get("reason") == "TP":
+            events.append(d)  # owner 2026-12-26: report TP hit + price
     events.sort(key=lambda d: d["ts"])
     n = 0
     for d in events:
         key = f"{d['event']}|{d['ts']}|{d.get('tag')}|{d.get('symbol')}"
         if key in sent_keys:
             continue
-        when = datetime.fromtimestamp(d["ts"], KABUL).strftime("%H:%M")
-        arrow = "🟢" if d["side"] == "LONG" else "🔴"
-        text = (
-            f"{arrow} {d['symbol']} {d['side']}\n"
-            f"Entry: {fmt_price(d['entry'])}\n"
-            f"TP: {fmt_price(d.get('tp'))}\n"
-            f"SL: {fmt_price(d.get('sl'))}"
-        )
+        if d["event"] == "close":
+            text = (
+                f"✅ {d['symbol']} {d['side']} TP HIT\n"
+                f"Entry: {fmt_price(d['entry'])}\n"
+                f"TP hit at: {fmt_price(d.get('exit'))}"
+            )
+        else:
+            arrow = "🟢" if d["side"] == "LONG" else "🔴"
+            text = (
+                f"{arrow} {d['symbol']} {d['side']}\n"
+                f"Entry: {fmt_price(d['entry'])}\n"
+                f"TP: {fmt_price(d.get('tp'))}\n"
+                f"SL: {fmt_price(d.get('sl'))}"
+            )
         send(text)
         sent_keys.add(key)
         n += 1

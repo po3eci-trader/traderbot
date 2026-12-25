@@ -153,6 +153,18 @@ def main():
             journal({"event":"close","ts":now_ts,"symbol":p["symbol"],"side":p["side"],
                      "entry":p["entry"],"exit":hit[1],"reason":hit[0],"pnl":round(pnl,2)})
             print(f"CLOSE {p['symbol']} {p['side']} {hit[0]} pnl ${pnl:.2f}")
+            if hit[0] == "TP":  # owner 2026-12-26: report TP hit + price
+                tok2 = os.environ.get("TELEGRAM_BOT_TOKEN2"); chat = os.environ.get("TELEGRAM_CHAT_ID")
+                if tok2 and chat:
+                    try:
+                        txt = (f"✅ {p['symbol']} {p['side']} TP HIT (All Markets)\n"
+                               f"Entry: {p['entry']:.6g}\nTP hit at: {hit[1]:.6g}")
+                        req = urllib.request.Request(
+                            f"https://api.telegram.org/bot{tok2}/sendMessage",
+                            data=json.dumps({"chat_id": int(chat), "text": txt}).encode(),
+                            headers={"Content-Type":"application/json"})
+                        urllib.request.urlopen(req, timeout=15).read()
+                    except Exception: pass
         else: still.append(p)
     st["positions"] = still
     open_syms = {p["symbol"] for p in st["positions"]}
