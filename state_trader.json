@@ -1,7 +1,7 @@
 {
   "accounts": {
     "main": {
-      "equity": 1250.3083296519178,
+      "equity": 1253.308373111873,
       "start": 1000.0,
       "positions": [
         {
@@ -31,20 +31,6 @@
           "tag": "bb85avax",
           "trail_dist": null,
           "best": 5.915
-        },
-        {
-          "symbol": "ADA",
-          "side": "LONG",
-          "entry": 0.1293,
-          "sl": 0.1230513189959052,
-          "tp": 0.13054973620081894,
-          "notional": 310.39,
-          "margin": 62.08,
-          "opened_at": 1798225279,
-          "max_hold_sec": 432000,
-          "tag": "rsirevada410",
-          "trail_dist": null,
-          "best": 0.1293
         }
       ],
       "log": [
@@ -698,10 +684,17 @@
           "events": [
             "TP +3.00"
           ]
+        },
+        {
+          "t": 1798242438,
+          "symbol": "ADA",
+          "events": [
+            "TP +3.00"
+          ]
         }
       ],
-      "trades": 93,
-      "wins": 74,
+      "trades": 94,
+      "wins": 75,
       "day": "2026-12-25",
       "day_start_equity": 1250.3083296519178
     },
