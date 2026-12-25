@@ -31,6 +31,20 @@
           "tag": "bb85avax",
           "trail_dist": null,
           "best": 5.915
+        },
+        {
+          "symbol": "ADA",
+          "side": "LONG",
+          "entry": 0.1293,
+          "sl": 0.1230513189959052,
+          "tp": 0.13054973620081894,
+          "notional": 310.39,
+          "margin": 62.08,
+          "opened_at": 1798225279,
+          "max_hold_sec": 432000,
+          "tag": "rsirevada410",
+          "trail_dist": null,
+          "best": 0.1293
         }
       ],
       "log": [
@@ -814,7 +828,7 @@
   "avax30trail_sig_ts": 1798124400,
   "rsirevbtc_sig_ts": 1797912000,
   "rsirevbtc4154_sig_ts": 1798038000,
-  "rsirevlink520_sig_ts": 1797886800,
+  "rsirevlink520_sig_ts": 1798221600,
   "rsirevlink415_sig_ts": 1797876000,
   "rsirevltc410_sig_ts": 1797850800,
   "rsirevavax_sig_ts": 1798214400,
@@ -857,7 +871,7 @@
   "crsieth5s45t26_sig_ts": 1797339600,
   "crsieth5s45t28_sig_ts": 1797339600,
   "crsieth5s4t34_sig_ts": 1797339600,
-  "rsirevada410_sig_ts": 1797343200,
+  "rsirevada410_sig_ts": 1798221600,
   "bb_sig_ts": 1797357600,
   "bb90au_sig_ts": 1797357600,
   "rsirevlink310_sig_ts": 1798214400,

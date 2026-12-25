@@ -3,7 +3,7 @@
  "equity_start": 10000.0,
  "risk_usd": 100.0,
  "target": 100,
- "opened_total": 18,
+ "opened_total": 19,
  "seen": [
   "bb85avax|1796832000",
   "bb85avax|1797364800",
@@ -73,6 +73,7 @@
   "kelteth20|1797822000",
   "rsirevada410|1797343200",
   "rsirevada410|j1797348560",
+  "rsirevada410|j1798225279",
   "rsirevavax4104t25|1797746400",
   "rsirevavax4104t25|1797980400",
   "rsirevavax4104|1797746400",
@@ -161,6 +162,22 @@
    "opened_ts": 1798218536,
    "risk_usd": 100.0,
    "n": 18
+  },
+  {
+   "key": "rsirevada410|j1798225279",
+   "tag": "rsirevada410",
+   "symbol": "ADA",
+   "side": "LONG",
+   "entry": 0.1293,
+   "sl": 0.1230513189959052,
+   "tp": 0.13054973620081894,
+   "sl_dist": 0.0062486810040948,
+   "max_hold_sec": 432000,
+   "sig_ts": 1798225279,
+   "src": "journal:open",
+   "opened_ts": 1798225304,
+   "risk_usd": 100.0,
+   "n": 19
   }
  ],
  "closed": [
