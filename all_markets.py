@@ -17,7 +17,7 @@ FOREX = {"EURUSD":"EURUSD=X","GBPUSD":"GBPUSD=X","USDJPY":"USDJPY=X",
          "NZDUSD":"NZDUSD=X","EURGBP":"EURGBP=X","EURJPY":"EURJPY=X",
          "GBPJPY":"GBPJPY=X","XAUUSD":"GC=F","XAGUSD":"SI=F"}
 
-def fetch(url, timeout=10):
+def fetch(url, timeout=6):
     req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
     return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8","ignore")
 
@@ -125,14 +125,17 @@ def main():
     now_ts = int(time.time())
     st = load(); news = news_scores(st, now_ts)
     prices = {}; series = {}
-    for sym in CRYPTO:
-        try:
-            rows = okx_1h(sym); series[sym] = rows; prices[sym] = rows[-1][4]
-        except Exception as e: print(sym, "data error", e)
-    for sym, tick in FOREX.items():
-        try:
-            rows = yahoo_1h(tick); series[sym] = rows; prices[sym] = rows[-1][4]
-        except Exception as e: print(sym, "data error", e)
+    # CADENCE FIX 2026-12-27: parallel fetch (was 32 sequential), order kept
+    from concurrent.futures import ThreadPoolExecutor
+    jobs = [(s, okx_1h, s) for s in CRYPTO] + [(s, yahoo_1h, t) for s, t in FOREX.items()]
+    def _one(job):
+        sym, fn, arg = job
+        try: return sym, fn(arg), None
+        except Exception as e: return sym, None, e
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for sym, rows, err in ex.map(_one, jobs):
+            if err is not None: print(sym, "data error", err)
+            else: series[sym] = rows; prices[sym] = rows[-1][4]
     # manage closes
     still = []
     for p in st["positions"]:

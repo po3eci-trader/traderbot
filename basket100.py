@@ -48,7 +48,7 @@ def price(sym):
     inst = f"{sym}-USDT-SWAP"
     req = urllib.request.Request(
         f"https://www.okx.com/api/v5/market/ticker?instId={inst}", headers=UA)
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with urllib.request.urlopen(req, timeout=6) as r:
         d = json.loads(r.read().decode())
     return float(d["data"][0]["last"])
 

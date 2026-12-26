@@ -117,7 +117,7 @@ def leg_signals(rows,fam):
 def fetch_yahoo(sym):
     url="https://query1.finance.yahoo.com/v8/finance/chart/"+urllib.parse.quote(sym)+"?range=60d&interval=60m"
     req=urllib.request.Request(url,headers=UA)
-    with urllib.request.urlopen(req,timeout=30) as r: j=json.loads(r.read().decode())
+    with urllib.request.urlopen(req,timeout=8) as r: j=json.loads(r.read().decode())
     res=j["chart"]["result"][0]; ts=res["timestamp"]; q=res["indicators"]["quote"][0]; rows=[]
     for i,t in enumerate(ts):
         o,h,l,c=q["open"][i],q["high"][i],q["low"][i],q["close"][i]
@@ -129,7 +129,7 @@ def fetch_okx(sym,bar):
     inst=f"{sym}-USDT-SWAP"
     url=f"https://www.okx.com/api/v5/market/history-candles?instId={inst}&bar={bar}&limit=300"
     req=urllib.request.Request(url,headers=UA)
-    with urllib.request.urlopen(req,timeout=30) as r: d=json.loads(r.read().decode())
+    with urllib.request.urlopen(req,timeout=8) as r: d=json.loads(r.read().decode())
     rows=[[int(x[0])//1000,float(x[1]),float(x[2]),float(x[3]),float(x[4]),float(x[5])]
           for x in reversed(d.get("data",[]))]
     rows.sort(); return rows
@@ -139,7 +139,7 @@ def last_price(leg,rows):
         try:
             inst=f"{leg['sym']}-USDT-SWAP"
             req=urllib.request.Request(f"https://www.okx.com/api/v5/market/ticker?instId={inst}",headers=UA)
-            with urllib.request.urlopen(req,timeout=20) as r: d=json.loads(r.read().decode())
+            with urllib.request.urlopen(req,timeout=6) as r: d=json.loads(r.read().decode())
             return float(d["data"][0]["last"])
         except Exception: pass
     return rows[-1][4] if rows else None
@@ -156,13 +156,22 @@ def main():
     st=load_state(); now=int(time.time()); seen=set(st["seen"])
     # fetch series once per (kind,sym,tf)
     series={}
+    # CADENCE FIX 2026-12-27: parallel fetch (was 10 sequential, 30s timeouts)
+    from concurrent.futures import ThreadPoolExecutor
+    _keys={}
     for leg in LEGS:
-        key=(leg["kind"],leg["sym"],leg["tf"])
-        if key in series: continue
+        _keys.setdefault((leg["kind"],leg["sym"],leg["tf"]), leg)
+    def _one(item):
+        key, leg = item
         try:
-            series[key]=fetch_yahoo(leg["yahoo"]) if leg["kind"]=="forex" else fetch_okx(leg["sym"],leg["tf"])
+            return key, (fetch_yahoo(leg["yahoo"]) if leg["kind"]=="forex"
+                         else fetch_okx(leg["sym"],leg["tf"])), None
         except Exception as e:
-            print(f"fetch error {key}: {e}"); series[key]=[]
+            return key, [], e
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for key, rows, err in ex.map(_one, list(_keys.items())):
+            if err is not None: print(f"fetch error {key}: {err}")
+            series[key]=rows
     opened,closed=[],[]
     # manage closes
     still=[]

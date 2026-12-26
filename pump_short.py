@@ -11,7 +11,7 @@ STATE=os.path.join(HERE,"pump_short_state.json")
 JOURNAL=os.path.join(HERE,"pump_short_journal.jsonl")
 CRYPTO=["BTC","ETH","SOL","XRP","ADA","DOGE","LINK","LTC","AVAX","BNB",
         "DOT","ATOM","NEAR","UNI","ARB","OP","INJ","SUI","APT","FIL"]
-def fetch(url,timeout=10):
+def fetch(url,timeout=6):
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
     return urllib.request.urlopen(req,timeout=timeout).read().decode("utf-8","ignore")
 def okx_1h(sym):
@@ -77,10 +77,15 @@ def send_bot2(text):
 def main():
     now_ts=int(time.time()); st=load(); news=news_scores(st,now_ts)
     prices={}; series={}
-    for sym in CRYPTO:
-        try:
-            rows=okx_1h(sym); series[sym]=rows; prices[sym]=rows[-1][4]
-        except Exception as e: print(sym,"data error",e)
+    # CADENCE FIX 2026-12-27: parallel fetch (was 20 sequential), order kept
+    from concurrent.futures import ThreadPoolExecutor
+    def _one(sym):
+        try: return sym, okx_1h(sym), None
+        except Exception as e: return sym, None, e
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for sym, rows, err in ex.map(_one, CRYPTO):
+            if err is not None: print(sym,"data error",err)
+            else: series[sym]=rows; prices[sym]=rows[-1][4]
     still=[]
     for p in st["positions"]:
         pr=prices.get(p["symbol"])

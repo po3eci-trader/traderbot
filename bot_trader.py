@@ -454,7 +454,7 @@ def _log_plans_blocked(account, plans_map, prices_map, reason):
 
 def get_json(url):
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with urllib.request.urlopen(req, timeout=8) as r:
         return json.loads(r.read().decode())
 
 def okx_candles(inst, bar="15m", limit=120):
@@ -462,7 +462,37 @@ def okx_candles(inst, bar="15m", limit=120):
     rows = list(reversed(d["data"]))
     return [(float(r[1]), float(r[2]), float(r[3]), float(r[4])) for r in rows]
 
+_FETCH_CACHE = {}
+def _prefetch_all():
+    """CADENCE FIX 2026-12-27: fetch every series main() needs in parallel
+    threads up front. Behaviour identical: same URLs, same rows; a failed
+    prefetch re-raises on access so existing try/except paths are unchanged.
+    Sequential was ~118 OKX page requests; parallel cap 8."""
+    from concurrent.futures import ThreadPoolExecutor
+    jobs = [("XAU-USDT-SWAP","15m",300),("XAU-USDT-SWAP","1H",1500),
+            ("XAU-USDT-SWAP","30m",2500),("XAU-USDT-SWAP","15m",1500),
+            ("XAG-USDT-SWAP","1H",1500),("XAG-USDT-SWAP","30m",1500),
+            ("BTC-USDT-SWAP","1H",1500),("BTC-USDT-SWAP","30m",2500),
+            ("ETH-USDT-SWAP","1H",1500),("ETH-USDT-SWAP","30m",1500),
+            ("SOL-USDT-SWAP","1H",1500),("SOL-USDT-SWAP","30m",2500),
+            ("AVAX-USDT-SWAP","1H",1500),("AVAX-USDT-SWAP","30m",1500),
+            ("XRP-USDT-SWAP","1H",1500),("XRP-USDT-SWAP","15m",1500),
+            ("DOGE-USDT-SWAP","30m",1500),("DOGE-USDT-SWAP","1H",1500),
+            ("BNB-USDT-SWAP","1H",1500),("LINK-USDT-SWAP","1H",1500),
+            ("LTC-USDT-SWAP","1H",1500),("ADA-USDT-SWAP","1H",1500)]
+    def one(job):
+        try: _FETCH_CACHE[job] = _okx_candles_ts_raw(*job)
+        except Exception as e: _FETCH_CACHE[job] = e
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        list(ex.map(one, jobs))
+
 def okx_candles_ts(inst, bar="1H", total=1500):
+    hit = _FETCH_CACHE.get((inst, bar, total))
+    if isinstance(hit, Exception): raise hit
+    if hit is not None: return hit
+    return _okx_candles_ts_raw(inst, bar, total)
+
+def _okx_candles_ts_raw(inst, bar="1H", total=1500):
     """Paged history fetch returning [ts, o, h, l, c] rows (oldest first)."""
     out = []; after = None
     while len(out) < total:
@@ -1104,6 +1134,7 @@ def main():
     now = datetime.now(timezone.utc); now_ts = int(time.time())
     today = now.strftime("%Y-%m-%d")
     state = load_state()
+    _prefetch_all()  # CADENCE FIX 2026-12-27
     NEWS = news_sentiment(state, now_ts)
     report = [f"=== TraderBot v21  {now.strftime('%Y-%m-%d %H:%M UTC')} ==="]
     plans = {}; prices = {}

@@ -6,14 +6,16 @@ Env secrets on host only: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Paper only.
 Usage: runner.py          -> trading cycle + signals
        runner.py health   -> daily 05:00 Kabul health report only
 """
-import os, subprocess, sys, fcntl, json
+import os, subprocess, sys, fcntl, json, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def run(script, *args):
+    _t0 = time.time()  # CADENCE FIX 2026-12-27: elapsed timing in log
     r = subprocess.run([sys.executable, os.path.join(HERE, script), *args], cwd=HERE,
                        capture_output=True, text=True, timeout=240)
     out = r.stdout + (("\nSTDERR: " + r.stderr[-500:]) if r.returncode else "")
     print(out)
+    print(f"[timing] {script} {time.time()-_t0:.1f}s rc={r.returncode}")
     return out
 
 def write_signals():

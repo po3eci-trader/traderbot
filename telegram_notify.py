@@ -58,7 +58,7 @@ def send(text):
     )
     opener = urllib.request.build_opener(NoRedirect())
     try:
-        with opener.open(req, timeout=30) as resp:
+        with opener.open(req, timeout=10) as resp:
             out = read_json_response(resp)
     except urllib.error.HTTPError as e:
         out = json.loads(e.read().decode("utf-8", "replace"))
@@ -71,7 +71,7 @@ def send(text):
                 f"https://api.telegram.org/bot{tok2}/sendMessage",
                 data=json.dumps({"chat_id": chat_id, "text": text}).encode("utf-8"),
                 headers={"Content-Type": "application/json"})
-            opener.open(req2, timeout=30).read()
+            opener.open(req2, timeout=10).read()
         except Exception:
             pass
     return out["result"]["message_id"]
