@@ -1,23 +1,9 @@
 {
   "accounts": {
     "main": {
-      "equity": 1253.308373111873,
+      "equity": 1247.2875228346086,
       "start": 1000.0,
       "positions": [
-        {
-          "symbol": "LTC",
-          "side": "LONG",
-          "entry": 43.28,
-          "sl": 40.68896154337673,
-          "tp": 43.798207691324656,
-          "notional": 250.56,
-          "margin": 50.11,
-          "opened_at": 1797811119,
-          "max_hold_sec": 432000,
-          "tag": "crsiltc8",
-          "trail_dist": null,
-          "best": 43.28
-        },
         {
           "symbol": "AVAX",
           "side": "LONG",
@@ -691,12 +677,19 @@
           "events": [
             "TP +3.00"
           ]
+        },
+        {
+          "t": 1798243424,
+          "symbol": "LTC",
+          "events": [
+            "TIME -6.02"
+          ]
         }
       ],
-      "trades": 94,
+      "trades": 95,
       "wins": 75,
-      "day": "2026-12-25",
-      "day_start_equity": 1250.3083296519178
+      "day": "2026-12-26",
+      "day_start_equity": 1253.308373111873
     },
     "micro": {
       "equity": 4.116160531810233,
@@ -804,11 +797,11 @@
       ],
       "trades": 14,
       "wins": 6,
-      "day": "2026-12-25",
+      "day": "2026-12-26",
       "day_start_equity": 4.116160531810233
     }
   },
-  "donch_sig_ts": 1798238700,
+  "donch_sig_ts": 1798242300,
   "vb1au_sig_ts": 1798214400,
   "eth30trail_sig_ts": 1798194600,
   "macdhistsol_sig_ts": 1797822000,
