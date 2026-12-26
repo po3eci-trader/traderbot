@@ -1,24 +1,9 @@
 {
   "accounts": {
     "main": {
-      "equity": 1247.2875228346086,
+      "equity": 1232.287669619847,
       "start": 1000.0,
-      "positions": [
-        {
-          "symbol": "AVAX",
-          "side": "LONG",
-          "entry": 5.915,
-          "sl": 5.716044664726282,
-          "tp": 5.96473883381843,
-          "notional": 445.95,
-          "margin": 89.19,
-          "opened_at": 1798218177,
-          "max_hold_sec": 432000,
-          "tag": "bb85avax",
-          "trail_dist": null,
-          "best": 5.915
-        }
-      ],
+      "positions": [],
       "log": [
         {
           "t": 1796352516,
@@ -684,9 +669,16 @@
           "events": [
             "TIME -6.02"
           ]
+        },
+        {
+          "t": 1798278043,
+          "symbol": "AVAX",
+          "events": [
+            "SL -15.00"
+          ]
         }
       ],
-      "trades": 95,
+      "trades": 96,
       "wins": 75,
       "day": "2026-12-26",
       "day_start_equity": 1253.308373111873
