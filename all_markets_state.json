@@ -1,16 +1,6 @@
 {
- "equity": 9740.000172087794,
+ "equity": 9640.000176271864,
  "positions": [
-  {
-   "symbol": "NZDUSD",
-   "side": "LONG",
-   "entry": 0.5373455286026001,
-   "sl": 0.5367488946233477,
-   "tp": 0.5391354305403573,
-   "notional": 90062.84,
-   "opened_at": 1798428322,
-   "news": 0
-  },
   {
    "symbol": "EURJPY",
    "side": "SHORT",
@@ -23,7 +13,7 @@
   }
  ],
  "opened": 19,
- "closed": 17,
+ "closed": 18,
  "wins": 12,
  "seen": {
   "XRP": 1798128000,
