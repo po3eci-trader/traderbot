@@ -10,9 +10,19 @@
    "notional": 83233.07,
    "opened_at": 1798428014,
    "news": 0
+  },
+  {
+   "symbol": "NZDUSD",
+   "side": "LONG",
+   "entry": 0.5373455286026001,
+   "sl": 0.5367488946233477,
+   "tp": 0.5391354305403573,
+   "notional": 90062.84,
+   "opened_at": 1798428322,
+   "news": 0
   }
  ],
- "opened": 16,
+ "opened": 17,
  "closed": 15,
  "wins": 12,
  "seen": {
@@ -31,7 +41,7 @@
   "EURUSD": 1798120800,
   "USDCAD": 1798120800,
   "AUDUSD": 1798426800,
-  "NZDUSD": 1798416000
+  "NZDUSD": 1798426800
  },
  "news_cache": {
   "ts": 1798427005,

@@ -28,3 +28,4 @@
 {"event": "close", "ts": 1798150002, "symbol": "EURUSD", "side": "SHORT", "entry": 1.0710078477859497, "exit": 1.0703286477497647, "reason": "TP", "pnl": 20.0}
 {"event": "close", "ts": 1798194688, "symbol": "XRP", "side": "SHORT", "entry": 0.8093, "exit": 0.8254571428571429, "reason": "SL", "pnl": -100.0}
 {"event": "open", "ts": 1798428014, "symbol": "AUDUSD", "side": "LONG", "entry": 0.649645984172821, "sl": 0.6488654698644366, "tp": 0.6519875270979745, "news": 0}
+{"event": "open", "ts": 1798428322, "symbol": "NZDUSD", "side": "LONG", "entry": 0.5373455286026001, "sl": 0.5367488946233477, "tp": 0.5391354305403573, "news": 0}
