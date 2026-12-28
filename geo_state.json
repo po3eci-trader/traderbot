@@ -1,7 +1,7 @@
 {
  "created_ts": 1797894075,
  "equity_start": 10000.0,
- "equity": 9545.55,
+ "equity": 9443.43,
  "risk_usd": 100.0,
  "legs": [
   "geo_xau_donch20",
@@ -56,25 +56,6 @@
    "sig_ts": 1798120800,
    "max_hold_sec": 432000,
    "peak": 0.8618599772453308,
-   "trail_r": null,
-   "be_r": null,
-   "be_armed": false,
-   "risk_usd": 100.0
-  },
-  {
-   "tag": "geo_chf_donch40",
-   "kind": "forex",
-   "symbol": "USDCHF",
-   "side": "SHORT",
-   "entry": 0.8611000180244446,
-   "sl": 0.8651587738556623,
-   "tp": 0.8560265732354224,
-   "sl_dist": 0.004058755831217738,
-   "tp_r": 1.25,
-   "opened_ts": 1798185790,
-   "sig_ts": 1798182000,
-   "max_hold_sec": 432000,
-   "peak": 0.8611000180244446,
    "trail_r": null,
    "be_r": null,
    "be_armed": false,
@@ -364,6 +345,30 @@
    "reason": "SL",
    "r": -1.0129,
    "pnl_usd": -101.29
+  },
+  {
+   "tag": "geo_chf_donch40",
+   "kind": "forex",
+   "symbol": "USDCHF",
+   "side": "SHORT",
+   "entry": 0.8611000180244446,
+   "sl": 0.8651587738556623,
+   "tp": 0.8560265732354224,
+   "sl_dist": 0.004058755831217738,
+   "tp_r": 1.25,
+   "opened_ts": 1798185790,
+   "sig_ts": 1798182000,
+   "max_hold_sec": 432000,
+   "peak": 0.8611000180244446,
+   "trail_r": null,
+   "be_r": null,
+   "be_armed": false,
+   "risk_usd": 100.0,
+   "closed_ts": 1798437541,
+   "exit": 0.8651587738556623,
+   "reason": "SL",
+   "r": -1.0212,
+   "pnl_usd": -102.12
   }
  ]
 }
