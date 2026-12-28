@@ -1,7 +1,7 @@
 {
  "created_ts": 1797894075,
  "equity_start": 10000.0,
- "equity": 9443.43,
+ "equity": 9341.0,
  "risk_usd": 100.0,
  "legs": [
   "geo_xau_donch20",
@@ -56,25 +56,6 @@
    "sig_ts": 1798120800,
    "max_hold_sec": 432000,
    "peak": 0.8618599772453308,
-   "trail_r": null,
-   "be_r": null,
-   "be_armed": false,
-   "risk_usd": 100.0
-  },
-  {
-   "tag": "geo_sol_bb",
-   "kind": "crypto",
-   "symbol": "SOL",
-   "side": "LONG",
-   "entry": 59.89,
-   "sl": 58.41375402173363,
-   "tp": 62.10436896739956,
-   "sl_dist": 1.4762459782663724,
-   "tp_r": 1.5,
-   "opened_ts": 1798272272,
-   "sig_ts": 1798268400,
-   "max_hold_sec": 432000,
-   "peak": 59.89,
    "trail_r": null,
    "be_r": null,
    "be_armed": false,
@@ -369,6 +350,30 @@
    "reason": "SL",
    "r": -1.0212,
    "pnl_usd": -102.12
+  },
+  {
+   "tag": "geo_sol_bb",
+   "kind": "crypto",
+   "symbol": "SOL",
+   "side": "LONG",
+   "entry": 59.89,
+   "sl": 58.41375402173363,
+   "tp": 62.10436896739956,
+   "sl_dist": 1.4762459782663724,
+   "tp_r": 1.5,
+   "opened_ts": 1798272272,
+   "sig_ts": 1798268400,
+   "max_hold_sec": 432000,
+   "peak": 59.89,
+   "trail_r": null,
+   "be_r": null,
+   "be_armed": false,
+   "risk_usd": 100.0,
+   "closed_ts": 1798443395,
+   "exit": 58.41375402173363,
+   "reason": "SL",
+   "r": -1.0243,
+   "pnl_usd": -102.43
   }
  ]
 }
