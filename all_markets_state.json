@@ -1,7 +1,18 @@
 {
  "equity": 9940.000183000859,
- "positions": [],
- "opened": 15,
+ "positions": [
+  {
+   "symbol": "AUDUSD",
+   "side": "LONG",
+   "entry": 0.649645984172821,
+   "sl": 0.6488654698644366,
+   "tp": 0.6519875270979745,
+   "notional": 83233.07,
+   "opened_at": 1798428014,
+   "news": 0
+  }
+ ],
+ "opened": 16,
  "closed": 15,
  "wins": 12,
  "seen": {
@@ -19,7 +30,7 @@
   "EURJPY": 1798423200,
   "EURUSD": 1798120800,
   "USDCAD": 1798120800,
-  "AUDUSD": 1798416000,
+  "AUDUSD": 1798426800,
   "NZDUSD": 1798416000
  },
  "news_cache": {
