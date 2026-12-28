@@ -1,5 +1,5 @@
 {
- "equity": 9940.000183000859,
+ "equity": 9840.000177703901,
  "positions": [
   {
    "symbol": "AUDUSD",
@@ -20,20 +20,10 @@
    "notional": 90062.84,
    "opened_at": 1798428322,
    "news": 0
-  },
-  {
-   "symbol": "EURJPY",
-   "side": "SHORT",
-   "entry": 173.54800415039062,
-   "sl": 173.796146937779,
-   "tp": 172.80357578822546,
-   "notional": 69938.77,
-   "opened_at": 1798438370,
-   "news": 0
   }
  ],
  "opened": 18,
- "closed": 15,
+ "closed": 16,
  "wins": 12,
  "seen": {
   "XRP": 1798128000,

@@ -30,3 +30,4 @@
 {"event": "open", "ts": 1798428014, "symbol": "AUDUSD", "side": "LONG", "entry": 0.649645984172821, "sl": 0.6488654698644366, "tp": 0.6519875270979745, "news": 0}
 {"event": "open", "ts": 1798428322, "symbol": "NZDUSD", "side": "LONG", "entry": 0.5373455286026001, "sl": 0.5367488946233477, "tp": 0.5391354305403573, "news": 0}
 {"event": "open", "ts": 1798438370, "symbol": "EURJPY", "side": "SHORT", "entry": 173.54800415039062, "sl": 173.796146937779, "tp": 172.80357578822546, "news": 0}
+{"event": "close", "ts": 1798440201, "symbol": "EURJPY", "side": "SHORT", "entry": 173.54800415039062, "exit": 173.796146937779, "reason": "SL", "pnl": -100.0}
