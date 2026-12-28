@@ -1,16 +1,6 @@
 {
- "equity": 9840.000177703901,
+ "equity": 9740.000172087794,
  "positions": [
-  {
-   "symbol": "AUDUSD",
-   "side": "LONG",
-   "entry": 0.649645984172821,
-   "sl": 0.6488654698644366,
-   "tp": 0.6519875270979745,
-   "notional": 83233.07,
-   "opened_at": 1798428014,
-   "news": 0
-  },
   {
    "symbol": "NZDUSD",
    "side": "LONG",
@@ -33,7 +23,7 @@
   }
  ],
  "opened": 19,
- "closed": 16,
+ "closed": 17,
  "wins": 12,
  "seen": {
   "XRP": 1798128000,
