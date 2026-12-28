@@ -10,9 +10,19 @@
    "notional": 48063.71,
    "opened_at": 1798443702,
    "news": 0
+  },
+  {
+   "symbol": "USDJPY",
+   "side": "SHORT",
+   "entry": 162.8280029296875,
+   "sl": 163.23415047781808,
+   "tp": 161.60956028529577,
+   "notional": 40090.85,
+   "opened_at": 1798449241,
+   "news": 0
   }
  ],
- "opened": 19,
+ "opened": 20,
  "closed": 18,
  "wins": 12,
  "seen": {
@@ -31,7 +41,8 @@
   "EURUSD": 1798120800,
   "USDCAD": 1798120800,
   "AUDUSD": 1798426800,
-  "NZDUSD": 1798426800
+  "NZDUSD": 1798426800,
+  "USDJPY": 1798448400
  },
  "news_cache": {
   "ts": 1798447716,
