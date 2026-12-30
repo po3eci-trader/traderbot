@@ -24,7 +24,7 @@
   "GBPUSD: no geometry passer at any tested cost",
   "GBPJPY: no geometry passer at any tested cost"
  ],
- "opened_total": 31,
+ "opened_total": 32,
  "seen": [
   "geo_avax_bb_trail|1798214400",
   "geo_cad_donch20ldn|1798009200",
@@ -56,6 +56,7 @@
   "geo_xau_donch20|1798567200",
   "geo_xau_donch20|1798570800",
   "geo_xau_donch20|1798646400",
+  "geo_xau_donch20|1798650000",
   "geo_xau_donch40ldn|1797930000"
  ],
  "open": [
@@ -264,6 +265,25 @@
    "max_hold_sec": 432000,
    "peak": 40.54499816894531,
    "trail_r": 0.3,
+   "be_r": null,
+   "be_armed": false,
+   "risk_usd": 100.0
+  },
+  {
+   "tag": "geo_xau_donch20",
+   "kind": "forex",
+   "symbol": "XAU",
+   "side": "SHORT",
+   "entry": 3529.5,
+   "sl": 3556.626255156635,
+   "tp": 3475.24748968673,
+   "sl_dist": 27.126255156635,
+   "tp_r": 2.0,
+   "opened_ts": 1798653855,
+   "sig_ts": 1798650000,
+   "max_hold_sec": 432000,
+   "peak": 3529.5,
+   "trail_r": null,
    "be_r": null,
    "be_armed": false,
    "risk_usd": 100.0
