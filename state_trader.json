@@ -888,10 +888,10 @@
   "crsiavax5_sig_ts": 1797980400,
   "crsiavax5t20_sig_ts": 1797980400,
   "news_cache": {
-    "ts": 1798595724,
+    "ts": 1798597572,
     "scores": {
       "SOL": -1
     },
-    "n": 70
+    "n": 69
   }
 }
