@@ -1,16 +1,6 @@
 {
- "equity": 9640.000176271864,
+ "equity": 9940.000177830118,
  "positions": [
-  {
-   "symbol": "EURJPY",
-   "side": "SHORT",
-   "entry": 173.78399658203125,
-   "sl": 174.14556666782923,
-   "tp": 172.69928632463728,
-   "notional": 48063.71,
-   "opened_at": 1798443702,
-   "news": 0
-  },
   {
    "symbol": "USDJPY",
    "side": "SHORT",
@@ -23,8 +13,8 @@
   }
  ],
  "opened": 20,
- "closed": 18,
- "wins": 12,
+ "closed": 19,
+ "wins": 13,
  "seen": {
   "XRP": 1798128000,
   "UNI": 1798095600,
