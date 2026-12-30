@@ -6,10 +6,9 @@
  "wins": 0,
  "seen": {},
  "news_cache": {
-  "ts": 1798631135,
+  "ts": 1798632983,
   "scores": {
    "BTC": 1,
-   "ETH": -1,
    "SOL": -1
   }
  }
