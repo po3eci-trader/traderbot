@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""ALL MARKETS book (owner order 2026-12-24; strategy rebuilt by hunt
+"""ALL MARKETS book (owner order 2026-12-24; strategy rebuilt by hunts
 2026-12-31, owner: «باید خودت روی استراتژی کار کنی تا بهترین تی پی را بدهد»
-+ TP by strategy/hit-probability/performance, not literal words).
++ TP by strategy/hit-probability/performance, not literal words;
+13:05 «نباید فارکس حذف بشه اصلی کاری فارکس هست» — forex is the main
+work and must never be dropped).
 Paper $10,000, risk $100/position (1%), max 10 open, one per symbol.
-Strategy (hunt R1 2026-12-31, 21 symbols ~2y 1H, walk-forward 60/40,
-cost 0.06%): crypto majors only (forex/metals train-negative), EMA20
-k2.0 stretch fade + RSI(7) extreme (<=20/>=80), NO confirm candle,
-only WITH EMA200 trend (dip-buy in uptrend / rally-sell in downtrend),
-volatility ratio ATR/mean-ATR200 >= 1, SL 1.0xATR, TP 3.0x SL distance.
-Validated: train n=338 exp +0.312R PF 1.447 TP-hit 34.3%, validation
-n=122 exp +0.304R PF 1.432 TP-hit 34.4% vs 25% breakeven; all quarters
-positive; cost 0.12% stress still +0.25/+0.23R. Old k2.8/RSI4/confirm
-config was exp -0.114/-0.040R. News gate unchanged (not backtestable).
+Three class configs, each walk-forward 60/40, cost 0.06%, ~2y 1H:
+- CRYPTO (hunt R1): EMA20 k2.0 fade + RSI7 <=20/>=80, with EMA200
+  trend, vol ratio >=1, SL 1.0xATR TP 3.0R. Train exp +0.312R,
+  val +0.304R, TP-hit 34.4% vs 25% breakeven.
+- FOREX 10 pairs (hunt R1-FX): EMA20 k2.8 fade + RSI4 <=15/>=85, with
+  EMA200 trend, vol ratio 0.7-1.5, SL 1.0xATR TP 3.0R. Train n=64
+  exp +0.144R, val n=45 exp +0.484R PF 1.63, TP-hit 48.9% vs 25%
+  breakeven; forex-realistic cost 0.02% -> +0.423/+0.798R.
+- METALS XAU/XAG (hunt R1-FX): EMA50 k1.5 fade + RSI7 <=25/>=75, with
+  EMA200 trend, vol ratio 0.7-1.5, EU/US hours 07-21 UTC only,
+  SL 2.5xATR TP 2.0R. Train n=55 exp +0.306R, val n=40 exp +0.758R
+  PF 2.83, TP-hit 60.0% vs 33.3% breakeven.
+Old k2.8/RSI4/confirm/SL2/TP1 config was exp -0.114/-0.040R overall
+(forex -0.236/-0.120R). News gate unchanged (not backtestable).
 Stdlib only."""
 import json, os, time, urllib.request, urllib.parse
 from datetime import datetime, timezone
@@ -19,10 +26,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, "all_markets_state.json")
 JOURNAL = os.path.join(HERE, "all_markets_journal.jsonl")
 
-# Hunt R1 2026-12-31: only the 10 backtested crypto majors; forex/metals
-# and untested alts removed (train-negative / no data), performance first.
+# Hunt R1 2026-12-31 crypto majors; hunt R1-FX same day restored forex
+# (owner: forex is the main work, never drop it) + metals, each with its
+# own validated config. Untested crypto alts stay out (no data).
 CRYPTO = ["BTC","ETH","SOL","XRP","ADA","DOGE","LINK","LTC","AVAX","BNB"]
-FOREX = {}
+FOREX = {"EURUSD":"EURUSD=X","GBPUSD":"GBPUSD=X","USDJPY":"USDJPY=X",
+         "AUDUSD":"AUDUSD=X","USDCAD":"USDCAD=X","USDCHF":"USDCHF=X",
+         "NZDUSD":"NZDUSD=X","EURGBP":"EURGBP=X","EURJPY":"EURJPY=X",
+         "GBPJPY":"GBPJPY=X","XAUUSD":"GC=F","XAGUSD":"SI=F"}
+METALS = {"XAUUSD","XAGUSD"}
 
 FOREX5 = {"EURUSD","GBPUSD","AUDUSD","USDCAD","USDCHF","NZDUSD","EURGBP"}
 def fmt_price(x, sym=None):
@@ -149,27 +161,44 @@ def load():
 def journal(ev):
     with open(JOURNAL,"a") as f: f.write(json.dumps(ev)+"\n")
 
-def signal(rows):
-    """Hunt R1 2026-12-31: EMA20 k2.0 fade + RSI7 extreme, with EMA200
-    trend, vol ratio >=1, on last completed bar.
-    Returns (side, sl_dist, tp_dist, sig_ts)."""
+def signal(rows, sym=None):
+    """Class configs from hunts R1 + R1-FX 2026-12-31, on last completed
+    bar. All: stretch fade only WITH EMA200 trend (dip-buy in uptrend /
+    rally-sell in downtrend). Returns (side, sl_dist, tp_dist, sig_ts).
+    - crypto: EMA20 k2.0, RSI7 20/80, vol>=1, SL1ATR TP3R
+    - forex:  EMA20 k2.8, RSI4 15/85, vol 0.7-1.5, SL1ATR TP3R
+      (val TP-hit 48.9% vs 25% breakeven, exp +0.484R)
+    - metals: EMA50 k1.5, RSI7 25/75, vol 0.7-1.5, 07-21 UTC,
+      SL2.5ATR TP2R (val TP-hit 60.0% vs 33.3% breakeven, exp +0.758R)
+    TP chosen by measured hit probability + expectancy (owner 2026-12-31)."""
     if len(rows) < 220: return None
     done = rows[:-1]  # last completed
     closes = [r[4] for r in done]
     price = closes[-1]
-    e20 = ema(closes, 20); e200 = ema(closes, 200)
+    e200 = ema(closes, 200)
     atrs = atr_series(done); a = atrs[-1]
     if a <= 0: return None
     vol_ratio = a / (sum(atrs[-200:]) / len(atrs[-200:]))
-    if vol_ratio < 1.0: return None
-    r = rsi(closes, 7)
-    sl_dist = 1.0*a; tp_dist = 3.0*sl_dist
-    # TP 3.0R chosen by measured hit probability + expectancy (owner
-    # 2026-12-31): TP-hit 34.4% val vs 25% breakeven, exp +0.304R val;
-    # TP3.5R scored slightly higher but needs a 168h time exit live lacks.
-    if price <= e20 - 2.0*a and r <= 20 and price > e200:
+    if sym in METALS:
+        hour = (done[-1][0]//3600) % 24
+        if hour < 7 or hour > 21: return None
+        if not (0.7 <= vol_ratio < 1.5): return None
+        base = ema(closes, 50); k = 1.5
+        r = rsi(closes, 7); lo, hi = 25, 75
+        sl_dist = 2.5*a; tp_dist = 2.0*sl_dist
+    elif sym in FOREX:
+        if not (0.7 <= vol_ratio < 1.5): return None
+        base = ema(closes, 20); k = 2.8
+        r = rsi(closes, 4); lo, hi = 15, 85
+        sl_dist = 1.0*a; tp_dist = 3.0*sl_dist
+    else:
+        if vol_ratio < 1.0: return None
+        base = ema(closes, 20); k = 2.0
+        r = rsi(closes, 7); lo, hi = 20, 80
+        sl_dist = 1.0*a; tp_dist = 3.0*sl_dist
+    if price <= base - k*a and r <= lo and price > e200:
         return ("LONG", sl_dist, tp_dist, done[-1][0])
-    if price >= e20 + 2.0*a and r >= 80 and price < e200:
+    if price >= base + k*a and r >= hi and price < e200:
         return ("SHORT", sl_dist, tp_dist, done[-1][0])
     return None
 
@@ -225,7 +254,7 @@ def main():
     open_syms = {p["symbol"] for p in st["positions"]}
     for sym, rows in series.items():
         if len(st["positions"]) >= 10 or sym in open_syms: continue
-        sig = signal(rows)
+        sig = signal(rows, sym)
         if not sig: continue
         side, sl_dist, tp_dist, sig_ts = sig
         if st["seen"].get(sym) == sig_ts: continue
