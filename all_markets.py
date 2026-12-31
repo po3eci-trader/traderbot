@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """ALL MARKETS book (owner order 2026-12-24): same 97%-style strategy + news
 on ALL forex + crypto majors. Paper $10,000, risk $100/position (1%),
-max 10 open, one per symbol. Strategy: Keltner fade (EMA20, k2.2, SL 4xATR,
-TP 0.2xSL-dist) on 1H completed bars + RSI(4) extreme confirm, news gate
-(extreme headline sentiment blocks opposite side). Stdlib only."""
+max 10 open, one per symbol. Strategy (strict k2.8, owner geometry
+2026-12-24): Keltner fade (EMA20, k2.8 stretch) on 1H completed bars +
+RSI(4) extreme (<=15/>=85) + reversal-confirmation candle, SL 2xATR,
+TP 1.0x SL distance (forex TP floor 10 pips; geometry by measured
+TP-hit probability/expectancy, owner 2026-12-31 — see below), news gate (extreme headline
+sentiment blocks opposite side). Stdlib only."""
 import json, os, time, urllib.request, urllib.parse
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,6 +19,29 @@ FOREX = {"EURUSD":"EURUSD=X","GBPUSD":"GBPUSD=X","USDJPY":"USDJPY=X",
          "AUDUSD":"AUDUSD=X","USDCAD":"USDCAD=X","USDCHF":"USDCHF=X",
          "NZDUSD":"NZDUSD=X","EURGBP":"EURGBP=X","EURJPY":"EURJPY=X",
          "GBPJPY":"GBPJPY=X","XAUUSD":"GC=F","XAGUSD":"SI=F"}
+
+FOREX5 = {"EURUSD","GBPUSD","AUDUSD","USDCAD","USDCHF","NZDUSD","EURGBP"}
+def fmt_price(x, sym=None):
+    """Magnitude/symbol-aware price format for Telegram. Never scientific
+    notation (bug 2026-12-31: BTC showed as 5.093e+04, EURJPY as 172.5)."""
+    if x is None:
+        return "-"
+    if sym and sym.endswith("JPY"):
+        return f"{x:,.3f}"
+    if sym in FOREX5:
+        return f"{x:.5f}"
+    ax = abs(x)
+    if ax >= 1000:
+        s = f"{x:,.2f}"
+    elif ax >= 100:
+        s = f"{x:,.2f}"
+    elif ax >= 1:
+        s = f"{x:.4f}"
+    elif ax >= 0.01:
+        s = f"{x:.5f}"
+    else:
+        s = f"{x:.8f}"
+    return s.rstrip("0").rstrip(".") if "." in s else s
 
 def fetch(url, timeout=6):
     req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
@@ -114,7 +140,13 @@ def signal(rows):
     if a <= 0: return None
     upper, lower = e + 2.8*a, e - 2.8*a
     r = rsi(closes, 4)
-    sl_dist = 2.0*a; tp_dist = 3.0*sl_dist  # owner: profit >=3x loss
+    sl_dist = 2.0*a; tp_dist = 1.0*sl_dist
+    # Geometry by performance, not literal ratio (owner 2026-12-31: TP must
+    # follow strategy + TP-hit probability). Grid 2026-12-31, 21 symbols ~2y
+    # 1H, walk-forward 60/40, cost 0.06%: old TP3R val exp -0.139R/trade,
+    # TP-hit 23.0% vs 25% breakeven; TP1R val exp -0.040R, TP-hit 53.9% vs
+    # 50% breakeven (train -0.113R vs -0.135R). No geometry was positive in
+    # both halves at taker cost; TP1R is the best validated expectancy.
     if price <= lower and r <= 15 and closes[-1] > done[-1][1]:
         return ("LONG", sl_dist, tp_dist, done[-1][0])
     if price >= upper and r >= 85 and closes[-1] < done[-1][1]:
@@ -161,7 +193,7 @@ def main():
                 if tok2 and chat:
                     try:
                         txt = (f"✅ {p['symbol']} {p['side']} TP HIT (All Markets)\n"
-                               f"Entry: {p['entry']:.6g}\nTP hit at: {hit[1]:.6g}")
+                               f"Entry: {fmt_price(p['entry'], p['symbol'])}\nTP hit at: {fmt_price(hit[1], p['symbol'])}")
                         req = urllib.request.Request(
                             f"https://api.telegram.org/bot{tok2}/sendMessage",
                             data=json.dumps({"chat_id": int(chat), "text": txt}).encode(),
@@ -195,13 +227,13 @@ def main():
         st["opened"] += 1
         journal({"event":"open","ts":now_ts,"symbol":sym,"side":side,"entry":price,
                  "sl":sl,"tp":tp,"news":ns})
-        print(f"OPEN {sym} {side} @ {price:.4g} SL {sl:.4g} TP {tp:.4g} news {ns}")
+        print(f"OPEN {sym} {side} @ {fmt_price(price, sym)} SL {fmt_price(sl, sym)} TP {fmt_price(tp, sym)} news {ns}")
         tok2 = os.environ.get("TELEGRAM_BOT_TOKEN2")
         chat = os.environ.get("TELEGRAM_CHAT_ID")
         if tok2 and chat:
             try:
                 txt = (f"{'🟢' if side=='LONG' else '🔴'} {sym} {side} (All Markets)\n"
-                       f"Entry: {price:.4g}\nTP: {tp:.4g}\nSL: {sl:.4g}")
+                       f"Entry: {fmt_price(price, sym)}\nTP: {fmt_price(tp, sym)}\nSL: {fmt_price(sl, sym)}")
                 req = urllib.request.Request(
                     f"https://api.telegram.org/bot{tok2}/sendMessage",
                     data=json.dumps({"chat_id": int(chat), "text": txt}).encode(),

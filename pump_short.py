@@ -11,6 +11,28 @@ STATE=os.path.join(HERE,"pump_short_state.json")
 JOURNAL=os.path.join(HERE,"pump_short_journal.jsonl")
 CRYPTO=["BTC","ETH","SOL","XRP","ADA","DOGE","LINK","LTC","AVAX","BNB",
         "DOT","ATOM","NEAR","UNI","ARB","OP","INJ","SUI","APT","FIL"]
+FOREX5 = {"EURUSD","GBPUSD","AUDUSD","USDCAD","USDCHF","NZDUSD","EURGBP"}
+def fmt_price(x, sym=None):
+    """Magnitude/symbol-aware price format for Telegram. Never scientific
+    notation (bug 2026-12-31: BTC showed as 5.093e+04, EURJPY as 172.5)."""
+    if x is None:
+        return "-"
+    if sym and sym.endswith("JPY"):
+        return f"{x:,.3f}"
+    if sym in FOREX5:
+        return f"{x:.5f}"
+    ax = abs(x)
+    if ax >= 1000:
+        s = f"{x:,.2f}"
+    elif ax >= 100:
+        s = f"{x:,.2f}"
+    elif ax >= 1:
+        s = f"{x:.4f}"
+    elif ax >= 0.01:
+        s = f"{x:.5f}"
+    else:
+        s = f"{x:.8f}"
+    return s.rstrip("0").rstrip(".") if "." in s else s
 def fetch(url,timeout=6):
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
     return urllib.request.urlopen(req,timeout=timeout).read().decode("utf-8","ignore")
@@ -102,7 +124,7 @@ def main():
                      "entry":p["entry"],"exit":hit[1],"reason":hit[0],"pnl":round(pnl,2)})
             print(f"CLOSE {p['symbol']} SHORT {hit[0]} pnl ${pnl:.2f}")
             if hit[0]=="TP":  # owner 2026-12-26: report TP hit + price
-                send_bot2(f"✅ {p['symbol']} SHORT TP HIT (Pump-Short)\nEntry: {p['entry']:.6g}\nTP hit at: {hit[1]:.6g}")
+                send_bot2(f"✅ {p['symbol']} SHORT TP HIT (Pump-Short)\nEntry: {fmt_price(p['entry'], p['symbol'])}\nTP hit at: {fmt_price(hit[1], p['symbol'])}")
         else: still.append(p)
     st["positions"]=still
     open_syms={p["symbol"] for p in st["positions"]}
@@ -129,8 +151,8 @@ def main():
         st["opened"]+=1
         journal({"event":"open","ts":now_ts,"symbol":sym,"side":"SHORT","entry":price,
                  "sl":sl,"tp":tp,"gain24":round(gain,1),"rsi":round(r,1),"news":ns})
-        print(f"OPEN {sym} SHORT @ {price:.4g} SL {sl:.4g} TP {tp:.4g} pump24 {gain:.1f}% RSI {r:.0f}")
-        send_bot2(f"🔴 {sym} SHORT (Pump-Short)\nEntry: {price:.4g}\nTP: {tp:.4g}\nSL: {sl:.4g}\nPump 24h: +{gain:.1f}% RSI: {r:.0f}")
+        print(f"OPEN {sym} SHORT @ {fmt_price(price, sym)} SL {fmt_price(sl, sym)} TP {fmt_price(tp, sym)} pump24 {gain:.1f}% RSI {r:.0f}")
+        send_bot2(f"🔴 {sym} SHORT (Pump-Short)\nEntry: {fmt_price(price, sym)}\nTP: {fmt_price(tp, sym)}\nSL: {fmt_price(sl, sym)}\nPump 24h: +{gain:.1f}% RSI: {r:.0f}")
     json.dump(st,open(STATE,"w"),indent=1)
     print(f"PUMP-SHORT equity ${st['equity']:.2f} open {len(st['positions'])} "
           f"opened {st['opened']} closed {st['closed']} wins {st['wins']}")

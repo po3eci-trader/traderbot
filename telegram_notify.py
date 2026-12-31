@@ -77,14 +77,28 @@ def send(text):
     return out["result"]["message_id"]
 
 
-def fmt_price(x):
+FOREX5 = {"EURUSD","GBPUSD","AUDUSD","USDCAD","USDCHF","NZDUSD","EURGBP"}
+def fmt_price(x, sym=None):
+    """Magnitude/symbol-aware price format for Telegram. Never scientific
+    notation (bug 2026-12-31: BTC showed as 5.093e+04, EURJPY as 172.5)."""
     if x is None:
         return "-"
-    if abs(x) >= 100:
-        return f"{x:,.2f}"
-    if abs(x) >= 1:
-        return f"{x:.4f}".rstrip("0").rstrip(".")
-    return f"{x:.6f}".rstrip("0").rstrip(".")
+    if sym and sym.endswith("JPY"):
+        return f"{x:,.3f}"
+    if sym in FOREX5:
+        return f"{x:.5f}"
+    ax = abs(x)
+    if ax >= 1000:
+        s = f"{x:,.2f}"
+    elif ax >= 100:
+        s = f"{x:,.2f}"
+    elif ax >= 1:
+        s = f"{x:.4f}"
+    elif ax >= 0.01:
+        s = f"{x:.5f}"
+    else:
+        s = f"{x:.8f}"
+    return s.rstrip("0").rstrip(".") if "." in s else s
 
 
 def load_state():
@@ -125,16 +139,16 @@ def mode_signals():
         if d["event"] == "close":
             text = (
                 f"✅ {d['symbol']} {d['side']} TP HIT\n"
-                f"Entry: {fmt_price(d['entry'])}\n"
-                f"TP hit at: {fmt_price(d.get('exit'))}"
+                f"Entry: {fmt_price(d['entry'], d.get('symbol'))}\n"
+                f"TP hit at: {fmt_price(d.get('exit'), d.get('symbol'))}"
             )
         else:
             arrow = "🟢" if d["side"] == "LONG" else "🔴"
             text = (
                 f"{arrow} {d['symbol']} {d['side']}\n"
-                f"Entry: {fmt_price(d['entry'])}\n"
-                f"TP: {fmt_price(d.get('tp'))}\n"
-                f"SL: {fmt_price(d.get('sl'))}"
+                f"Entry: {fmt_price(d['entry'], d.get('symbol'))}\n"
+                f"TP: {fmt_price(d.get('tp'), d.get('symbol'))}\n"
+                f"SL: {fmt_price(d.get('sl'), d.get('symbol'))}"
             )
         send(text)
         sent_keys.add(key)
@@ -153,7 +167,7 @@ def mode_health():
     micro = st["accounts"]["micro"]
     pos = main.get("positions", [])
     pos_lines = "\n".join(
-        f"• {p['symbol']} {p['side']} Entry {fmt_price(p['entry'])} TP {fmt_price(p.get('tp'))} SL {fmt_price(p.get('sl'))}"
+        f"• {p['symbol']} {p['side']} Entry {fmt_price(p['entry'], p.get('symbol'))} TP {fmt_price(p.get('tp'), p.get('symbol'))} SL {fmt_price(p.get('sl'), p.get('symbol'))}"
         for p in pos
     ) or "• No open signals"
     b = json.load(open(os.path.join(HERE, "basket100_state.json")))
