@@ -20,9 +20,19 @@
    "notional": 4368.81,
    "opened_at": 1798683714,
    "news": 0
+  },
+  {
+   "symbol": "XAGUSD",
+   "side": "SHORT",
+   "entry": 42.35499954223633,
+   "sl": 43.23571341378348,
+   "tp": 39.71285792759487,
+   "notional": 4809.17,
+   "opened_at": 1798694323,
+   "news": 0
   }
  ],
- "opened": 22,
+ "opened": 23,
  "closed": 20,
  "wins": 13,
  "seen": {
@@ -42,7 +52,8 @@
   "USDCAD": 1798120800,
   "AUDUSD": 1798426800,
   "NZDUSD": 1798426800,
-  "USDJPY": 1798448400
+  "USDJPY": 1798448400,
+  "XAGUSD": 1798693200
  },
  "news_cache": {
   "ts": 1798693081,

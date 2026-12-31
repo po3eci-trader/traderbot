@@ -39,3 +39,4 @@
 {"event": "open", "ts": 1798607072, "symbol": "EURJPY", "side": "LONG", "entry": 172.51800537109375, "sl": 172.15443420410156, "tp": 173.6087188720703, "news": 0}
 {"event": "close", "ts": 1798649238, "symbol": "EURJPY", "side": "LONG", "entry": 172.51800537109375, "exit": 172.15443420410156, "reason": "SL", "pnl": -100.0}
 {"event": "open", "ts": 1798683714, "symbol": "BTC", "side": "SHORT", "entry": 50931.0, "sl": 52096.78571428572, "tp": 47433.642857142855, "news": 0}
+{"event": "open", "ts": 1798694323, "symbol": "XAGUSD", "side": "SHORT", "entry": 42.35499954223633, "sl": 43.23571341378348, "tp": 39.71285792759487, "news": 0}
