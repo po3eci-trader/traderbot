@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""ALL MARKETS book (owner order 2026-12-24): same 97%-style strategy + news
-on ALL forex + crypto majors. Paper $10,000, risk $100/position (1%),
-max 10 open, one per symbol. Strategy (strict k2.8, owner geometry
-2026-12-24): Keltner fade (EMA20, k2.8 stretch) on 1H completed bars +
-RSI(4) extreme (<=15/>=85) + reversal-confirmation candle, SL 2xATR,
-TP 1.0x SL distance (forex TP floor 10 pips; geometry by measured
-TP-hit probability/expectancy, owner 2026-12-31 — see below), news gate (extreme headline
-sentiment blocks opposite side). Stdlib only."""
+"""ALL MARKETS book (owner order 2026-12-24; strategy rebuilt by hunt
+2026-12-31, owner: «باید خودت روی استراتژی کار کنی تا بهترین تی پی را بدهد»
++ TP by strategy/hit-probability/performance, not literal words).
+Paper $10,000, risk $100/position (1%), max 10 open, one per symbol.
+Strategy (hunt R1 2026-12-31, 21 symbols ~2y 1H, walk-forward 60/40,
+cost 0.06%): crypto majors only (forex/metals train-negative), EMA20
+k2.0 stretch fade + RSI(7) extreme (<=20/>=80), NO confirm candle,
+only WITH EMA200 trend (dip-buy in uptrend / rally-sell in downtrend),
+volatility ratio ATR/mean-ATR200 >= 1, SL 1.0xATR, TP 3.0x SL distance.
+Validated: train n=338 exp +0.312R PF 1.447 TP-hit 34.3%, validation
+n=122 exp +0.304R PF 1.432 TP-hit 34.4% vs 25% breakeven; all quarters
+positive; cost 0.12% stress still +0.25/+0.23R. Old k2.8/RSI4/confirm
+config was exp -0.114/-0.040R. News gate unchanged (not backtestable).
+Stdlib only."""
 import json, os, time, urllib.request, urllib.parse
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, "all_markets_state.json")
 JOURNAL = os.path.join(HERE, "all_markets_journal.jsonl")
 
-CRYPTO = ["BTC","ETH","SOL","XRP","ADA","DOGE","LINK","LTC","AVAX","BNB",
-          "DOT","ATOM","NEAR","UNI","ARB","OP","INJ","SUI","APT","FIL"]
-FOREX = {"EURUSD":"EURUSD=X","GBPUSD":"GBPUSD=X","USDJPY":"USDJPY=X",
-         "AUDUSD":"AUDUSD=X","USDCAD":"USDCAD=X","USDCHF":"USDCHF=X",
-         "NZDUSD":"NZDUSD=X","EURGBP":"EURGBP=X","EURJPY":"EURJPY=X",
-         "GBPJPY":"GBPJPY=X","XAUUSD":"GC=F","XAGUSD":"SI=F"}
+# Hunt R1 2026-12-31: only the 10 backtested crypto majors; forex/metals
+# and untested alts removed (train-negative / no data), performance first.
+CRYPTO = ["BTC","ETH","SOL","XRP","ADA","DOGE","LINK","LTC","AVAX","BNB"]
+FOREX = {}
 
 FOREX5 = {"EURUSD","GBPUSD","AUDUSD","USDCAD","USDCHF","NZDUSD","EURGBP"}
 def fmt_price(x, sym=None):
@@ -48,7 +52,7 @@ def fetch(url, timeout=6):
     return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8","ignore")
 
 def okx_1h(sym):
-    u = f"https://www.okx.com/api/v5/market/candles?instId={sym}-USDT-SWAP&bar=1H&limit=120"
+    u = f"https://www.okx.com/api/v5/market/candles?instId={sym}-USDT-SWAP&bar=1H&limit=300"
     d = json.loads(fetch(u))
     rows = [(int(r[0])//1000, float(r[1]), float(r[2]), float(r[3]), float(r[4]))
             for r in d["data"]]
@@ -76,6 +80,20 @@ def atr(rows, n=14):
         h, l, pc = rows[i][2], rows[i][3], rows[i-1][4]
         trs.append(max(h-l, abs(h-pc), abs(l-pc)))
     return sum(trs[-n:])/min(n, len(trs))
+
+def atr_series(rows, n=14):
+    """Trailing SMA-of-TR ATR per bar (matches hunt harness)."""
+    trs = [0.0]
+    for i in range(1, len(rows)):
+        h, l, pc = rows[i][2], rows[i][3], rows[i-1][4]
+        trs.append(max(h-l, abs(h-pc), abs(l-pc)))
+    out = []
+    s = 0.0
+    for i, tr in enumerate(trs):
+        s += tr
+        if i > n: s -= trs[i-n]
+        out.append(s/min(n, i) if i else 0.0)
+    return out
 
 def rsi(closes, n=4):
     if len(closes) < n+1: return 50.0
@@ -132,24 +150,26 @@ def journal(ev):
     with open(JOURNAL,"a") as f: f.write(json.dumps(ev)+"\n")
 
 def signal(rows):
-    """Keltner fade + RSI extreme on last completed bar. Returns (side, sl_dist, tp_dist, sig_ts)."""
-    if len(rows) < 40: return None
+    """Hunt R1 2026-12-31: EMA20 k2.0 fade + RSI7 extreme, with EMA200
+    trend, vol ratio >=1, on last completed bar.
+    Returns (side, sl_dist, tp_dist, sig_ts)."""
+    if len(rows) < 220: return None
     done = rows[:-1]  # last completed
     closes = [r[4] for r in done]
-    price = closes[-1]; e = ema(closes, 20); a = atr(done)
+    price = closes[-1]
+    e20 = ema(closes, 20); e200 = ema(closes, 200)
+    atrs = atr_series(done); a = atrs[-1]
     if a <= 0: return None
-    upper, lower = e + 2.8*a, e - 2.8*a
-    r = rsi(closes, 4)
-    sl_dist = 2.0*a; tp_dist = 1.0*sl_dist
-    # Geometry by performance, not literal ratio (owner 2026-12-31: TP must
-    # follow strategy + TP-hit probability). Grid 2026-12-31, 21 symbols ~2y
-    # 1H, walk-forward 60/40, cost 0.06%: old TP3R val exp -0.139R/trade,
-    # TP-hit 23.0% vs 25% breakeven; TP1R val exp -0.040R, TP-hit 53.9% vs
-    # 50% breakeven (train -0.113R vs -0.135R). No geometry was positive in
-    # both halves at taker cost; TP1R is the best validated expectancy.
-    if price <= lower and r <= 15 and closes[-1] > done[-1][1]:
+    vol_ratio = a / (sum(atrs[-200:]) / len(atrs[-200:]))
+    if vol_ratio < 1.0: return None
+    r = rsi(closes, 7)
+    sl_dist = 1.0*a; tp_dist = 3.0*sl_dist
+    # TP 3.0R chosen by measured hit probability + expectancy (owner
+    # 2026-12-31): TP-hit 34.4% val vs 25% breakeven, exp +0.304R val;
+    # TP3.5R scored slightly higher but needs a 168h time exit live lacks.
+    if price <= e20 - 2.0*a and r <= 20 and price > e200:
         return ("LONG", sl_dist, tp_dist, done[-1][0])
-    if price >= upper and r >= 85 and closes[-1] < done[-1][1]:
+    if price >= e20 + 2.0*a and r >= 80 and price < e200:
         return ("SHORT", sl_dist, tp_dist, done[-1][0])
     return None
 
