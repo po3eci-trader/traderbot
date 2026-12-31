@@ -1,5 +1,5 @@
 {
- "equity": 9840.000175714453,
+ "equity": 9740.000110187248,
  "positions": [
   {
    "symbol": "USDJPY",
@@ -20,20 +20,10 @@
    "notional": 4368.81,
    "opened_at": 1798683714,
    "news": 0
-  },
-  {
-   "symbol": "XAGUSD",
-   "side": "SHORT",
-   "entry": 42.35499954223633,
-   "sl": 43.23571341378348,
-   "tp": 39.71285792759487,
-   "notional": 4809.17,
-   "opened_at": 1798694323,
-   "news": 0
   }
  ],
  "opened": 23,
- "closed": 20,
+ "closed": 21,
  "wins": 13,
  "seen": {
   "XRP": 1798128000,
@@ -56,7 +46,7 @@
   "XAGUSD": 1798693200
  },
  "news_cache": {
-  "ts": 1798728434,
+  "ts": 1798730257,
   "scores": {
    "BTC": 2,
    "SOL": -1
