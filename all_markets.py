@@ -13,10 +13,13 @@ Three class configs, each walk-forward 60/40, cost 0.06%, ~2y 1H:
   EMA200 trend, vol ratio 0.7-1.5, SL 1.0xATR TP 3.0R. Train n=64
   exp +0.144R, val n=45 exp +0.484R PF 1.63, TP-hit 48.9% vs 25%
   breakeven; forex-realistic cost 0.02% -> +0.423/+0.798R.
-- METALS XAU/XAG (hunt R1-FX): EMA50 k1.5 fade + RSI7 <=25/>=75, with
-  EMA200 trend, vol ratio 0.7-1.5, EU/US hours 07-21 UTC only,
-  SL 2.5xATR TP 2.0R. Train n=55 exp +0.306R, val n=40 exp +0.758R
-  PF 2.83, TP-hit 60.0% vs 33.3% breakeven.
+- METALS XAU/XAG (hunt R22 2027-01-01, replaces R1-FX RSI7 leg):
+  EMA50 k1.5 fade + CMO14 <=-30/>=+30, with EMA200 trend, vol ratio
+  0.7-1.5, EU/US hours 07-21 UTC only, SL 2.5xATR TP 2.0R. Train
+  n=56 exp +0.282R, val n=42 exp +0.814R PF 3.06, TP-hit 61.9% vs
+  33.3% breakeven, 0.144/day (live RSI7 was val +0.758R, 60.0%,
+  0.137/day). Robustness: k/thr/geometry/period neighbors all
+  both-halves positive, cost 0.12% val +0.771R, XAU+XAG both +.
 Old k2.8/RSI4/confirm/SL2/TP1 config was exp -0.114/-0.040R overall
 (forex -0.236/-0.120R). News gate unchanged (not backtestable).
 Stdlib only."""
@@ -118,6 +121,18 @@ def rsi(closes, n=4):
     rs = (gains/n) / (losses/n)
     return 100 - 100/(1+rs)
 
+def cmo(closes, n=14):
+    """Chande Momentum Oscillator, SMA form (matches hunt R22 harness):
+    100*(sum gains - sum losses)/(sum gains + sum losses), last n diffs."""
+    if len(closes) < n+1: return 0.0
+    gains = losses = 0.0
+    for i in range(-n, 0):
+        d = closes[i] - closes[i-1]
+        if d > 0: gains += d
+        else: losses -= d
+    if gains + losses == 0: return 0.0
+    return 100*(gains-losses)/(gains+losses)
+
 # news layer (same as bot_trader v193)
 ALIASES = {"BTC":["bitcoin"],"ETH":["ethereum"],"SOL":["solana"],"XRP":["xrp","ripple"],
  "ADA":["cardano"],"DOGE":["dogecoin"],"LINK":["chainlink"],"LTC":["litecoin"],
@@ -168,8 +183,8 @@ def signal(rows, sym=None):
     - crypto: EMA20 k2.0, RSI7 20/80, vol>=1, SL1ATR TP3R
     - forex:  EMA20 k2.8, RSI4 15/85, vol 0.7-1.5, SL1ATR TP3R
       (val TP-hit 48.9% vs 25% breakeven, exp +0.484R)
-    - metals: EMA50 k1.5, RSI7 25/75, vol 0.7-1.5, 07-21 UTC,
-      SL2.5ATR TP2R (val TP-hit 60.0% vs 33.3% breakeven, exp +0.758R)
+    - metals: EMA50 k1.5, CMO14 -30/+30, vol 0.7-1.5, 07-21 UTC,
+      SL2.5ATR TP2R (val TP-hit 61.9% vs 33.3% breakeven, exp +0.814R)
     TP chosen by measured hit probability + expectancy (owner 2026-12-31)."""
     if len(rows) < 220: return None
     done = rows[:-1]  # last completed
@@ -184,7 +199,7 @@ def signal(rows, sym=None):
         if hour < 7 or hour > 21: return None
         if not (0.7 <= vol_ratio < 1.5): return None
         base = ema(closes, 50); k = 1.5
-        r = rsi(closes, 7); lo, hi = 25, 75
+        r = cmo(closes, 14); lo, hi = -30, 30
         sl_dist = 2.5*a; tp_dist = 2.0*sl_dist
     elif sym in FOREX:
         if not (0.7 <= vol_ratio < 1.5): return None
