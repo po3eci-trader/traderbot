@@ -42,3 +42,4 @@
 {"event": "open", "ts": 1798694323, "symbol": "XAGUSD", "side": "SHORT", "entry": 42.35499954223633, "sl": 43.23571341378348, "tp": 39.71285792759487, "news": 0}
 {"event": "close", "ts": 1798730257, "symbol": "XAGUSD", "side": "SHORT", "entry": 42.35499954223633, "exit": 43.23571341378348, "reason": "SL", "pnl": -100.0}
 {"event": "open", "ts": 1798736492, "symbol": "ETH", "side": "LONG", "entry": 1585.51, "sl": 1570.1328571428571, "tp": 1631.6414285714286, "news": 0}
+{"event": "close", "ts": 1798838604, "symbol": "ETH", "side": "LONG", "entry": 1585.51, "exit": 1570.1328571428571, "reason": "SL", "pnl": -100.0}

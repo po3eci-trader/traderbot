@@ -1,5 +1,5 @@
 {
- "equity": 9740.000110187248,
+ "equity": 9640.000140389337,
  "positions": [
   {
    "symbol": "USDJPY",
@@ -20,20 +20,10 @@
    "notional": 4368.81,
    "opened_at": 1798683714,
    "news": 0
-  },
-  {
-   "symbol": "ETH",
-   "side": "LONG",
-   "entry": 1585.51,
-   "sl": 1570.1328571428571,
-   "tp": 1631.6414285714286,
-   "notional": 10310.82,
-   "opened_at": 1798736492,
-   "news": 0
   }
  ],
  "opened": 24,
- "closed": 21,
+ "closed": 22,
  "wins": 13,
  "seen": {
   "XRP": 1798128000,
