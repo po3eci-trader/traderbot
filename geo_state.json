@@ -1,7 +1,7 @@
 {
  "created_ts": 1797894075,
  "equity_start": 10000.0,
- "equity": 9338.21,
+ "equity": 9235.27,
  "risk_usd": 100.0,
  "legs": [
   "geo_xau_donch20",
@@ -138,25 +138,6 @@
    "sig_ts": 1798732800,
    "max_hold_sec": 432000,
    "peak": 0.8735799789428711,
-   "trail_r": null,
-   "be_r": null,
-   "be_armed": false,
-   "risk_usd": 100.0
-  },
-  {
-   "tag": "geo_eth_rsirev4",
-   "kind": "crypto",
-   "symbol": "ETH",
-   "side": "LONG",
-   "entry": 1591.22,
-   "sl": 1558.7644744125905,
-   "tp": 1639.9032883811142,
-   "sl_dist": 32.455525587409475,
-   "tp_r": 1.5,
-   "opened_ts": 1798747285,
-   "sig_ts": 1798743600,
-   "max_hold_sec": 432000,
-   "peak": 1591.22,
    "trail_r": null,
    "be_r": null,
    "be_armed": false,
@@ -979,6 +960,30 @@
    "reason": "TP",
    "r": 1.2285,
    "pnl_usd": 122.85
+  },
+  {
+   "tag": "geo_eth_rsirev4",
+   "kind": "crypto",
+   "symbol": "ETH",
+   "side": "LONG",
+   "entry": 1591.22,
+   "sl": 1558.7644744125905,
+   "tp": 1639.9032883811142,
+   "sl_dist": 32.455525587409475,
+   "tp_r": 1.5,
+   "opened_ts": 1798747285,
+   "sig_ts": 1798743600,
+   "max_hold_sec": 432000,
+   "peak": 1591.22,
+   "trail_r": null,
+   "be_r": null,
+   "be_armed": false,
+   "risk_usd": 100.0,
+   "closed_ts": 1798844724,
+   "exit": 1558.7644744125905,
+   "reason": "SL",
+   "r": -1.0294,
+   "pnl_usd": -102.94
   }
  ]
 }
