@@ -1,1 +1,2 @@
 {"event": "open", "ts": 1798711225, "symbol": "ATOM", "side": "SHORT", "entry": 1.0075, "sl": 1.035944501330706, "tp": 0.9221664960078821, "gain24": 10.5, "rsi": 83.6, "news": 0}
+{"event": "close", "ts": 1798841665, "symbol": "ATOM", "side": "SHORT", "entry": 1.0075, "exit": 0.9221664960078821, "reason": "TP", "pnl": 300.0}
